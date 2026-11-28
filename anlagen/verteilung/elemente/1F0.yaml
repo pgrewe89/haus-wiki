@@ -1,0 +1,23 @@
+bmk: "-1F0"
+bezeichnung: "Hausanschlusskasten (HAK) mit Hausanschlusssicherungen"
+art: sicherungstrenner
+blatt: 1
+status: geprueft
+quelle: "Foto vor Ort 28.11.2026 (Pascal); im Plan ohne BMK, nur \"HAK\" und \"50A\""
+
+werte:
+  bemessung: { wert: "NH00 50A", status: geprueft }
+  sicherungseinsatz: { wert: "EFEN NH 00 gL/gI 50A, 500V~, 120kA, IEC 269-2, Art.-Nr. 350130090", status: geprueft, notiz: "3 Stück (L1–L3), laut Foto" }
+  abgang: { wert: "-1W1 NYM-J 5x16mm² zum Zählerschrank (Kabel oben, Etikett -1W1)", status: ungeprueft, notiz: "Etikett auf dem Foto nur schräg lesbar" }
+  netzform: { wert: "PEN-Aufteilung im HAK (N blau und PE grün-gelb von -1W1 gemeinsam auf der PEN-Schiene)", status: ungeprueft, notiz: "aus dem Foto abgeleitet" }
+
+typ: null
+seriennummer: null
+einbaudatum: null
+
+links: []
+dokumente:
+  - { titel: "Foto HAK geöffnet (28.11.2026)", datei: hak-2026-11-28.jpg }
+
+offene_punkte:
+  - "Schwarzes Kabel rechts an der PEN-Schiene: wohin geht es (Erdung/Potentialausgleich)? Nicht im Plan."

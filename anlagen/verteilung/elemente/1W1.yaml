@@ -8,6 +8,7 @@ quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
 werte:
   kabeltyp: { wert: "NYM-J", status: ungeprueft }
   aufbau: { wert: "5x16mm²", status: ungeprueft }
+  anfang: { wert: "-1F0 HAK (Abgang oben, Etikett -1W1 am Kabel)", status: ungeprueft, notiz: "Foto 28.11.2026" }
 
 typ: null
 seriennummer: null
@@ -17,4 +18,4 @@ links: []
 dokumente: []
 
 offene_punkte:
-  - "Anfang und Ende des Kabels im Plan nicht beschriftet; vor Ort bestimmen."
+  - "Ende des Kabels im Zählerschrank bestimmen (Anfang: HAK -1F0)."

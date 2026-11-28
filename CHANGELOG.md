@@ -2,6 +2,11 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
+
+- Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
+- -1W1: Anfang am HAK eingetragen (Etikett am Kabel), noch ungeprüft.
+
 ## Pi-Einrichtung (27.10.2026)
 
 - Wiki läuft auf `claude-pi` unter http://192.168.188.90:8080/ und aktualisiert sich alle 10 Minuten von `main`.
