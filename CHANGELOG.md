@@ -6,6 +6,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 - Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
 - -1W1: Anfang am HAK eingetragen (Etikett am Kabel), noch ungeprüft.
+- -1F1 SLS-Schalter: ABB S751/3-E35 (35 A, 25 kA) per Foto bestätigt, **geprüft**; Foto hinterlegt.
 
 ## Pi-Einrichtung (27.10.2026)
 
