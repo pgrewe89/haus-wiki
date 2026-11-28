@@ -2,18 +2,21 @@ bmk: "-1F1"
 bezeichnung: "SLS Schalter 35A"
 art: sls-schalter
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Foto vor Ort 28.11.2026"
 
 werte:
-  bemessung: { wert: "35A", status: ungeprueft }
-  beschreibung_im_plan: { wert: "SLS", status: ungeprueft }
+  bemessung: { wert: "35A", status: geprueft, notiz: "Aufdruck E 35" }
+  beschreibung_im_plan: { wert: "SLS", status: geprueft, notiz: "Aufdruck SHU (selektiver Hauptleitungsschutzschalter)" }
+  schaltvermoegen: { wert: "25000 A", status: geprueft, notiz: "Aufdruck 25000" }
+  spannung: { wert: "~230/400 V, Ui = 690 V", status: geprueft }
 
 typ: abb-s751-3-e35
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Frontseite (28.11.2026)", datei: sls-2026-11-28.jpg }
 
 offene_punkte: []

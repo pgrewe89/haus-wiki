@@ -1,13 +1,15 @@
 bmk: "-1W2"
-bezeichnung: null
+bezeichnung: "Erdungsleitung PEN (HAK) → PAS"
 art: kabel
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Angaben Pascal 28.11.2026"
 
 werte:
-  kabeltyp: { wert: "NYY-J", status: ungeprueft }
-  aufbau: { wert: "1x16mm²", status: ungeprueft }
+  kabeltyp: { wert: "NYY-J", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  aufbau: { wert: "1x16mm²", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  anfang: { wert: "-1F0 HAK, PEN-Schiene (schwarzes Kabel rechts)", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  ende: { wert: "PAS im Heizungsraum, links neben dem Kellerfenster", status: geprueft, notiz: "Pascal, 28.11.2026" }
 
 typ: null
 seriennummer: null
@@ -16,5 +18,4 @@ einbaudatum: null
 links: []
 dokumente: []
 
-offene_punkte:
-  - "Anfang und Ende des Kabels im Plan nicht beschriftet; vor Ort bestimmen."
+offene_punkte: []

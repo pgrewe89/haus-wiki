@@ -2,16 +2,19 @@ bmk: "-1X1"
 bezeichnung: "Klemmblock nach Z1"
 art: klemmenblock
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Foto vor Ort 28.11.2026"
 
-werte: {}
+werte:
+  aufbau: { wert: "5 Verteilerblöcke auf Hutschiene: 3× grau (L1–L3), 1× blau (N), 1× grün (PE)", status: geprueft, notiz: "laut Foto ohne Abdeckung" }
+  hersteller: { status: fehlt, notiz: "auf dem Foto nicht lesbar" }
 
 typ: null
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto ohne Abdeckung (28.11.2026)", datei: offen-2026-11-28.jpg }
 
 offene_punkte: []

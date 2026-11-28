@@ -1,6 +1,6 @@
 id: verteilung
 name: Hauptverteilung
-ort: null            # fehlt: Raum/Einbauort eintragen
+ort: "Keller, Technikraum"
 status: ungeprueft
 beschreibung: >
   Zählerschrank mit Einspeisung, Wärmepumpe, Photovoltaik/ESS und Haus 1.

@@ -2,8 +2,8 @@ id: hager-sh363n
 hersteller: Hager
 modell: "SH363N"
 art: lasttrennschalter
-status: ungeprueft
-quelle: 'Feld "Typ" im Plan (-1S1, -1S2, -4S1)'
+status: geprueft
+quelle: 'Feld "Typ" im Plan (-1S1, -1S2, -4S1), bestätigt durch Foto von -1S1/-1S2 vom 28.11.2026'
 
 # Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
 # z. B. - { titel: Datenblatt, datei: datenblatt.pdf }

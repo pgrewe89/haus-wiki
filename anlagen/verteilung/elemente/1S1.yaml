@@ -2,17 +2,19 @@ bmk: "-1S1"
 bezeichnung: "Schalter nach Z1"
 art: lasttrennschalter
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Fotos vor Ort 28.11.2026"
 
 werte:
-  beschreibung_im_plan: { wert: "Hauptschalter 63A", status: ungeprueft }
+  beschreibung_im_plan: { wert: "Hauptschalter 63A", status: geprueft, notiz: "Aufdruck Hager SH363N, 63 A, 400 V~, 3-polig" }
 
 typ: hager-sh363n
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto mit Abdeckung (28.11.2026)", datei: front-2026-11-28.jpg }
+  - { titel: "Foto ohne Abdeckung (28.11.2026)", datei: offen-2026-11-28.jpg }
 
 offene_punkte: []

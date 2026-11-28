@@ -1,9 +1,12 @@
 # Prüfpunkte, die keinem einzelnen BMK zugeordnet sind.
 # Punkte zu einem Gerät stehen in dessen YAML unter "offene_punkte".
 # Status: offen | erledigt
-- text: "Elemente ohne BMK im Plan: Hausanschlusssicherung im HAK (50A), Schiene, 2× PAS. BMK vergeben?"
+- text: "Elemente ohne BMK im Plan: Schiene, 2× PAS (HAK ist jetzt -1F0). BMK vergeben?"
   bezug: verteilung/1
   status: offen
-- text: "Einbauort der Hauptverteilung eintragen (anlagen/verteilung/anlage.yaml, Feld ort)."
-  bezug: verteilung
+- text: "Bisheriger Zähler efr SGM-D4-A920N (Zweirichtungszähler, Nr. 1 EFR23 7510 0152, Bj. 2023) wird am 03.12.2026 von Westnetz durch Z1/Z2 ersetzt. Endstand beim Ausbau notieren oder fotografieren."
+  bezug: verteilung/1
+  status: offen
+- text: "Potentialausgleichsschiene (PAS) im Heizungsraum links neben dem Kellerfenster, geerdet über Kreuzerder außen (Pascal, 28.11.2026). Im Plan 2× PAS gezeichnet: ist das dieselbe Schiene? Kreuzerder-Anschluss dokumentieren."
+  bezug: verteilung/1
   status: offen

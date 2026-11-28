@@ -1,13 +1,15 @@
 bmk: "-1W1"
-bezeichnung: null
+bezeichnung: "Zuleitung HAK → Zählerschrank"
 art: kabel
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Angaben Pascal und Foto HAK 28.11.2026"
 
 werte:
-  kabeltyp: { wert: "NYM-J", status: ungeprueft }
-  aufbau: { wert: "5x16mm²", status: ungeprueft }
+  kabeltyp: { wert: "NYM-J", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  aufbau: { wert: "5x16mm²", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  anfang: { wert: "-1F0 HAK (Abgang oben, Etikett -1W1 am Kabel)", status: geprueft, notiz: "Foto und Pascal, 28.11.2026" }
+  ende: { wert: "Schienensystem des Zählerschranks, wie im Plan gezeichnet", status: geprueft, notiz: "Pascal, 28.11.2026" }
 
 typ: null
 seriennummer: null
@@ -16,5 +18,4 @@ einbaudatum: null
 links: []
 dokumente: []
 
-offene_punkte:
-  - "Anfang und Ende des Kabels im Plan nicht beschriftet; vor Ort bestimmen."
+offene_punkte: []

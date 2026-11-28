@@ -1,0 +1,12 @@
+id: carlo-gavazzi-em540
+hersteller: Carlo Gavazzi
+modell: "EM540"
+art: energiezaehler
+status: geprueft
+quelle: 'Aufdruck am Gerät -1P2 (Foto 28.11.2026); im Plan als "Victron EM540" bezeichnet'
+
+# Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
+# z. B. - { titel: Datenblatt, datei: datenblatt.pdf }
+dokumente: []
+links: []          # z. B. Herstellerseite
+einstellungen: {}  # Standard-Einstellungen, falls relevant

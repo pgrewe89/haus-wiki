@@ -1,0 +1,12 @@
+id: siemens-5sg7133
+hersteller: Siemens
+modell: "5SG7133"
+art: sicherungstrenner
+status: geprueft
+quelle: "Aufdruck am Gerät -1F3/-1F4 (Foto 28.11.2026): D02, 3-polig, 63 A, 230/400 V a.c., max. 5,5 W, AC22"
+
+# Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
+# z. B. - { titel: Datenblatt, datei: datenblatt.pdf }
+dokumente: []
+links: []          # z. B. Herstellerseite
+einstellungen: {}  # Standard-Einstellungen, falls relevant

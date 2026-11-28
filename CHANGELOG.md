@@ -2,6 +2,19 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
+
+- Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
+- -1W1: NYM-J 5x16 mm² vom HAK zum Schienensystem des Zählerschranks, **geprüft**.
+- Einbauort: Zählerschrank und HAK im Keller, Technikraum.
+- -1F1 SLS-Schalter: ABB S751/3-E35 (35 A, 25 kA) per Foto bestätigt, **geprüft**; Foto hinterlegt.
+- -1F2 Überspannungsschutz: DEHNshield ZP Basic 909 396 per Foto bestätigt (Gerätedaten **geprüft**), noch nicht eingebaut; Fotos hinterlegt.
+- -1P1 und -1P3 (Z1, Z2): Zählersetzung durch Westnetz am 03.12.2026 vermerkt. Bisheriger Zähler (efr, Nr. 1 EFR23 7510 0152) in der Prüfliste vermerkt.
+- -1P2 ESS-Smartmeter: Carlo Gavazzi EM540 (im Plan "Victron EM540"), SN KX0630161001A, **geprüft**; neuer Gerätetyp `carlo-gavazzi-em540`; Foto hinterlegt.
+- -1F3, -1F4: Siemens 5SG7133 (D02, 63 A) mit D02-Sicherungen 32 A, **geprüft** (Bestätigung Pascal); neuer Gerätetyp `siemens-5sg7133`; Foto hinterlegt.
+- -1S1, -1S2: Hager SH363N 63 A per Foto **geprüft**; -1X1 Klemmblock (L1–L3, N, PE) **geprüft**, Hersteller fehlt noch; Fotos hinterlegt.
+- -1W2 (PEN im HAK → PAS) und -1W3 (Überspannungsschutz → PAS): NYY-J 1x16 mm², Anfang und Ende eingetragen, **geprüft** (Angabe Pascal). PAS im Heizungsraum, Erdung über Kreuzerder.
+
 ## Pi-Einrichtung (27.10.2026)
 
 - Wiki läuft auf `claude-pi` unter http://192.168.188.90:8080/ und aktualisiert sich alle 10 Minuten von `main`.
