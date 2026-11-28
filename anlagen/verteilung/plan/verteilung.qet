@@ -1090,7 +1090,7 @@
                 <inputs/>
                 <elementInformations>
                     <elementInformation name="comment" show="1">C16A</elementInformation>
-                    <elementInformation name="description" show="1">Leitungsschutzschalter B16A</elementInformation>
+                    <elementInformation name="description" show="1">Leitungsschutzschalter C16A</elementInformation>
                     <elementInformation name="designation" show="1">S201</elementInformation>
                     <elementInformation name="label" show="1">-2F3</elementInformation>
                     <elementInformation name="manufacturer" show="1">ABB</elementInformation>
@@ -1276,17 +1276,11 @@
                 </dynamic_texts>
                 <texts_groups/>
             </element>
-            <element type="embed://import/victronem540.elmt" x="185" y="205" z="10" freezeLabel="false" prefix="" uuid="{25bef027-3f61-4c1b-8c2e-8df0ad61c98c}" orientation="0">
+            <element type="embed://import/shelly3em63g3.elmt" x="185" y="205" z="10" freezeLabel="false" prefix="" uuid="{25bef027-3f61-4c1b-8c2e-8df0ad61c98c}" orientation="0">
                 <terminals>
                     <terminal x="-30" y="-21" id="21" orientation="0"/>
                     <terminal x="-10" y="-21" id="22" orientation="0"/>
                     <terminal x="10" y="-21" id="23" orientation="0"/>
-                    <terminal x="-46" y="-15" id="24" orientation="3"/>
-                    <terminal x="-46" y="-9" id="25" orientation="3"/>
-                    <terminal x="-46" y="-3" id="26" orientation="3"/>
-                    <terminal x="-46" y="3" id="27" orientation="3"/>
-                    <terminal x="-46" y="9" id="28" orientation="3"/>
-                    <terminal x="-46" y="15" id="29" orientation="3"/>
                     <terminal x="-30" y="21" id="30" orientation="2"/>
                     <terminal x="-10" y="21" id="31" orientation="2"/>
                     <terminal x="10" y="21" id="32" orientation="2"/>
@@ -1295,11 +1289,16 @@
                 <inputs/>
                 <elementInformations>
                     <elementInformation name="label" show="1">-2P1</elementInformation>
+                    <elementInformation name="manufacturer" show="0">Shelly</elementInformation>
+                    <elementInformation name="designation" show="0">3EM-63 Gen3</elementInformation>
                 </elementInformations>
                 <dynamic_texts>
                     <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-71" y="-38" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_width="-1" uuid="{b8eea083-81bb-47f9-ab08-0a07b3630f0b}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
                         <text>-2P1</text>
                         <info_name>label</info_name>
+                    </dynamic_elmt_text>
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-66" y="-2" rotation="0" font="Sans Serif,4,-1,5,0,0,0,0,0,0,normal" text_width="-1" uuid="{0b7e2f61-5d3a-4e8c-b1f4-7a9c2d6e8f31}" keep_visual_rotation="true" text_from="UserText" Valignment="AlignTop">
+                        <text>U von -2F2</text>
                     </dynamic_elmt_text>
                 </dynamic_texts>
                 <texts_groups/>
@@ -1424,6 +1423,8 @@
                 <elementInformations>
                     <elementInformation name="comment" show="1">C16A</elementInformation>
                     <elementInformation name="label" show="1">-2F2</elementInformation>
+                    <elementInformation name="manufacturer" show="0">ABB</elementInformation>
+                    <elementInformation name="designation" show="0">S203</elementInformation>
                 </elementInformations>
                 <dynamic_texts>
                     <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-57" y="-30" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_width="-1" uuid="{2fda04ef-f8ba-4a1f-979d-3a9f5eb33949}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
@@ -8584,6 +8585,47 @@ License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
                         <terminal type="Generic" x="10" y="25" name="" uuid="{fd54c368-323e-477c-985d-642a071a2303}" orientation="s"/>
                         <terminal type="Generic" x="-30" y="-25" name="" uuid="{5b666539-fb0c-48fc-876d-df8576277c1b}" orientation="n"/>
                         <terminal type="Generic" x="-50" y="9" name="S0-1" uuid="{f1dd1aa0-5c8e-40aa-bb3b-a2a831adac8b}" orientation="w"/>
+                    </description>
+                </definition>
+            </element>
+            <element name="shelly3em63g3.elmt">
+                <definition type="element" link_type="simple" hotspot_x="58" hotspot_y="29" width="100" height="60" version="0.100.0">
+                    <uuid uuid="{6f1d3c2a-8b4e-4c55-9a51-3e0d7b2c9f10}"/>
+                    <names>
+                        <name lang="ar">عدّاد طاقة</name>
+                        <name lang="cs">Elektroměr</name>
+                        <name lang="de">Energiemessgerät Shelly 3EM-63 Gen3</name>
+                        <name lang="el">Μετρητής ενέργειας, Κιλοβατώρες (KWh)</name>
+                        <name lang="en">Energy meter</name>
+                        <name lang="fr">Compteur d’énergie</name>
+                        <name lang="it">Misuratore di Kwh</name>
+                        <name lang="nl">Energiemeter</name>
+                        <name lang="pl">Licznik energii</name>
+                    </names>
+                    <elementInformations/>
+                    <informations>Author: The QElectroTech team
+License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
+                    <description>
+                        <dynamic_text frame="false" Halignment="AlignLeft" x="-55" y="-15" z="1" rotation="0" font="Sans Serif,9,-1,5,50,0,0,0,0,0" text_width="-1" uuid="{4715cf97-9680-4d43-9695-f0a9e3b9f112}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
+                            <text/>
+                            <info_name>label</info_name>
+                        </dynamic_text>
+                        <text x="-12" y="15" font="Sans Serif,3,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L2"/>
+                        <text x="-32" y="15" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L1"/>
+                        <text x="8" y="15" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L3"/>
+                        <text x="28" y="15" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="N"/>
+                        <text x="-12" y="-12" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L2'"/>
+                        <text x="-32" y="-12" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L1'"/>
+                        <text x="8" y="-12" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="L3'"/>
+                        <rect ry="0" x="-35" y="-20" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black" width="70" height="40" rx="0"/>
+                        <text x="-28" y="-2" font="Sans Serif,4,-1,5,50,0,0,0,0,0" rotation="0" color="#000000" text="Energiemessung&#xa;Shelly 3EM-63 Gen3"/>
+                        <terminal type="Generic" x="-10" y="25" name="" uuid="{5b395e6d-bb4c-4986-980b-98a06612ef9f}" orientation="s"/>
+                        <terminal type="Generic" x="-10" y="-25" name="" uuid="{f6c3979d-58d0-404b-a5cb-1764fdd953ec}" orientation="n"/>
+                        <terminal type="Generic" x="-30" y="25" name="" uuid="{cb85621f-8f04-4187-967d-3a4ceb693879}" orientation="s"/>
+                        <terminal type="Generic" x="30" y="25" name="" uuid="{45be661d-0d9f-4b16-b1ed-6c63ef8997f8}" orientation="s"/>
+                        <terminal type="Generic" x="10" y="-25" name="" uuid="{ea69173d-8133-4303-a175-228b621e56ad}" orientation="n"/>
+                        <terminal type="Generic" x="10" y="25" name="" uuid="{fd54c368-323e-477c-985d-642a071a2303}" orientation="s"/>
+                        <terminal type="Generic" x="-30" y="-25" name="" uuid="{5b666539-fb0c-48fc-876d-df8576277c1b}" orientation="n"/>
                     </description>
                 </definition>
             </element>

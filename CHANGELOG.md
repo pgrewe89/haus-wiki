@@ -2,7 +2,15 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
-## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
+## Prüfung vor Ort: Blatt 2 Wärmepumpe (28.11.2026)
+
+- -2F1 FI Typ B: ABB F204 B, 40 A, 30 mA, **geprüft**.
+- -2F2: ABB S203 C16, **geprüft**; dort wird die Spannung für das Smartmeter abgegriffen.
+- -2F3: Widerspruch geklärt, es ist ein **C16** (ABB S201 C16). Beschreibung im Plan von "B16A" auf "C16A" korrigiert.
+- -2P1: kein Victron EM540, sondern ein **Shelly 3EM-63 Gen3** (in Home Assistant "WP Stromzähler"). Symbol im Plan ersetzt, Hinweis "Spannung von -2F2" ergänzt.
+- Neuer Gerätetyp `shelly-3em-63-gen3`; Fotos hinterlegt.
+
+## Prüfung vor Ort: Blatt 1 Einspeisung (28.11.2026)
 
 - Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
 - -1W1: NYM-J 5x16 mm² vom HAK zum Schienensystem des Zählerschranks, **geprüft**.

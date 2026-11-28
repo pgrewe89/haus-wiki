@@ -2,19 +2,20 @@ bmk: "-2F3"
 bezeichnung: "Vorsicherung Wärmepumpe"
 art: leitungsschutzschalter
 blatt: 2
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2; Fotos vor Ort 28.11.2026"
 
 werte:
-  bemessung: { wert: "C16A", status: ungeprueft }
-  beschreibung_im_plan: { wert: "Leitungsschutzschalter B16A", status: ungeprueft }
+  bemessung: { wert: "C16A", status: geprueft, notiz: "Aufdruck S201 C16" }
+  beschreibung_im_plan: { wert: "Leitungsschutzschalter C16A", status: geprueft, notiz: "korrigiert, im alten Plan stand B16A" }
 
 typ: abb-s201
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Reihe Wärmepumpe (28.11.2026)", datei: reihe-wp-2026-11-28.jpg }
+  - { titel: "Foto ohne Abdeckung (28.11.2026)", datei: offen-2026-11-28.jpg }
 
-offene_punkte:
-  - 'Widerspruch im Plan: Beschriftung "C16A", Beschreibung "Leitungsschutzschalter B16A". Charakteristik am Gerät ablesen.'
+offene_punkte: []

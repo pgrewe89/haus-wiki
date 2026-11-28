@@ -2,17 +2,20 @@ bmk: "-2F1"
 bezeichnung: "RCD Typ B Wärmepumpe"
 art: fehlerstromschutzschalter
 blatt: 2
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2; Fotos vor Ort 28.11.2026"
 
 werte:
-  beschreibung_im_plan: { wert: "Fehlerstromschutzschalter TypB 30mA", status: ungeprueft }
+  beschreibung_im_plan: { wert: "Fehlerstromschutzschalter TypB 30mA", status: geprueft }
+  bemessung: { wert: "40 A, IΔn 0,03 A, 230/400 V~, 4-polig", status: geprueft, notiz: "Aufdruck" }
+  artikelnummer: { wert: "2CSF204592R1400", status: geprueft, notiz: "Aufdruck" }
 
 typ: abb-f204-b
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Reihe Wärmepumpe (28.11.2026)", datei: reihe-wp-2026-11-28.jpg }
 
 offene_punkte: []
