@@ -2,8 +2,8 @@ id: dehn-909396
 hersteller: DEHN
 modell: "909396"
 art: ueberspannungsschutz
-status: ungeprueft
-quelle: 'Plansymbol und Beschriftung "Dehn 909396" (-1F2)'
+status: geprueft
+quelle: 'Plansymbol und Beschriftung "Dehn 909396" (-1F2), bestätigt durch Fotos vom 28.11.2026 (DEHNshield ZP Basic, DSH ZP B2 SG TT 255)'
 
 # Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
 # z. B. - { titel: Datenblatt, datei: datenblatt.pdf }
