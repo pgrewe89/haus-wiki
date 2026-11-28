@@ -9,6 +9,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 - -1F1 SLS-Schalter: ABB S751/3-E35 (35 A, 25 kA) per Foto bestätigt, **geprüft**; Foto hinterlegt.
 - -1F2 Überspannungsschutz: DEHNshield ZP Basic 909 396 per Foto bestätigt (Gerätedaten **geprüft**), noch nicht eingebaut; Fotos hinterlegt.
 - -1P1 und -1P3 (Z1, Z2): Zählersetzung durch Westnetz am 03.12.2026 vermerkt.
+- -1P2 ESS-Smartmeter: Carlo Gavazzi EM540 (im Plan "Victron EM540"), SN KX0630161001A, **geprüft**; neuer Gerätetyp `carlo-gavazzi-em540`; Foto hinterlegt.
 
 ## Pi-Einrichtung (27.10.2026)
 

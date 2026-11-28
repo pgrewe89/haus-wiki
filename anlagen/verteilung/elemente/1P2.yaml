@@ -2,16 +2,22 @@ bmk: "-1P2"
 bezeichnung: "ESS Smartmeter"
 art: energiezaehler
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Foto vor Ort 28.11.2026"
 
-werte: {}
+werte:
+  geraet_im_plan: { wert: "Victron EM540", status: geprueft, notiz: "am Gerät steht Carlo Gavazzi EM540" }
+  messbereich: { wert: "3x120/208…3x240/415 V, 5(65) A, Direktmessung", status: geprueft, notiz: "Aufdruck" }
+  zaehlerstand: { wert: "6045,005 kWh TOT am 28.11.2026", status: geprueft, notiz: "Ablesung vom Foto, nur zur Orientierung" }
+  kommunikation: { wert: "aktiv (Rx/Tx im Display)", status: geprueft, notiz: "Anbindung an Victron ESS noch nicht dokumentiert" }
 
-typ: victron-em540
-seriennummer: null
+typ: carlo-gavazzi-em540
+seriennummer: "KX0630161001A"
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Vorderseite (28.11.2026)", datei: em540-2026-11-28.jpg }
 
-offene_punkte: []
+offene_punkte:
+  - "Im Display leuchtet ein Warndreieck. Bedeutung im Menü des Zählers nachsehen (z. B. Drehfeld/Alarm)."
