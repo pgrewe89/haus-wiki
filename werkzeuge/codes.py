@@ -25,7 +25,11 @@ import daten  # noqa: E402
 
 WURZEL = Path(__file__).resolve().parent.parent
 
-ETIKETT_QR_MM = 12      # Kantenlänge des QR-Codes auf einem Geräte-Etikett
+# Geräte-Etikett: genau 1 TE breit (Teilungseinheit Reiheneinbaugerät, 17,5 mm), damit die
+# Codes im Raster der Hutschiene nebeneinander passen. QR 15 mm -> Modul ca. 0,5 mm.
+ETIKETT_B_MM = 17.5
+ETIKETT_H_MM = 21
+ETIKETT_QR_MM = 15
 SCHRIFT = "DejaVu Sans, Arial, Helvetica, sans-serif"
 
 
@@ -95,27 +99,31 @@ def schild(adresse, wlan):
     return svg(b, h, "\n".join(teile))
 
 
-def etikett(code_text, bmk, kante=ETIKETT_QR_MM):
-    """Einzelnes Etikett: Code + BMK darunter."""
-    hoehe = kante + 4.5
-    inhalt = qr_pfad(qr(code_text), 0, 0, kante) + text(kante / 2, kante + 3.6, bmk, 3.4, "bold")
-    return svg(kante, hoehe, inhalt)
+def etikett_inhalt(code_text, bmk, x=0, y=0):
+    """Etikett 1 TE breit: Code oben mittig, BMK darunter."""
+    rand = (ETIKETT_B_MM - ETIKETT_QR_MM) / 2
+    return (qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM)
+            + text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.2, bmk, 3.6, "bold"))
 
 
-def bogen(eintraege, kante=ETIKETT_QR_MM):
-    """A4-Bogen mit allen Etiketten im Raster, Schnittlinien hellgrau."""
-    b, h, rand = 210, 297, 10
-    zelle_b, zelle_h = kante + 8, kante + 9
-    spalten = int((b - 2 * rand) // zelle_b)
-    teile = [text(rand, rand - 2, "Geräte-Codes Haus-Wiki – Kurzlink /G/<BMK>/", 3.5, "bold", "start")]
+def etikett(code_text, bmk):
+    """Einzelnes Etikett als eigene Datei, z. B. für den Etikettendrucker."""
+    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk))
+
+
+def bogen(eintraege):
+    """A4-Bogen: Etiketten lückenlos im TE-Raster (17,5 mm), Schnittlinien hellgrau.
+    In 100 % drucken (nicht "an Seite anpassen"), sonst stimmt die Breite nicht."""
+    b, h, rand = 210, 297, 17.5
+    spalten = int((b - 2 * rand) // ETIKETT_B_MM)
+    teile = [text(rand, 12, "Geräte-Codes Haus-Wiki · je Etikett 1 TE (17,5 mm) · in 100 % drucken",
+                  3.2, "bold", "start")]
     for i, (code_text, bmk, bez) in enumerate(eintraege):
-        x = rand + (i % spalten) * zelle_b
-        y = rand + 2 + (i // spalten) * zelle_h
-        teile.append(f'<rect x="{x}" y="{y}" width="{zelle_b}" height="{zelle_h}" fill="none" '
-                     f'stroke="#ccc" stroke-width="0.2"/>')
-        teile.append(qr_pfad(qr(code_text), x + 4, y + 1, kante))
-        teile.append(text(x + zelle_b / 2, y + kante + 4.6, bmk, 3.2, "bold"))
-        teile.append(f"<title>{html.escape(bmk + ' ' + (bez or ''))}</title>")
+        x = rand + (i % spalten) * ETIKETT_B_MM
+        y = rand + (i // spalten) * ETIKETT_H_MM
+        teile.append(f'<g><title>{html.escape(bmk + " " + (bez or ""))}</title>'
+                     f'<rect x="{x}" y="{y}" width="{ETIKETT_B_MM}" height="{ETIKETT_H_MM}" fill="none" '
+                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, x, y)}</g>')
     return svg(b, h, "\n".join(teile))
 
 

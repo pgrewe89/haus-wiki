@@ -12,10 +12,7 @@
   status: offen
 - text: "Fritzbox: für claude-pi „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ aktivieren (192.168.188.90). Die Adresse steckt in allen QR-Codes am Schrank."
   bezug: codes
-  status: offen
-- text: "WLAN „Haus-Doku“ für Fremdfirmen: Ist der Pi per LAN-Kabel oder WLAN angebunden? Steht er im Technikraum oder wie gut ist dort der Empfang? Einrichtung erst nach Absprache."
-  bezug: codes
-  status: offen
-- text: "Etiketten für die Geräte-Codes: Welcher Etikettendrucker bzw. welche Etikettengröße? Danach Größe der Codes festlegen (Vorschlag 12 mm)."
+  status: erledigt
+- text: "WLAN „Haus-Doku“ für Fremdfirmen: Der Pi hängt noch im WLAN (Stand 28.11.2026) und kann so kein eigenes WLAN aufmachen. Sobald er per Netzwerkkabel angeschlossen ist: Empfang am Schaltschrank prüfen, dann WLAN nach Absprache einrichten."
   bezug: codes
   status: offen
