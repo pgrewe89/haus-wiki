@@ -347,16 +347,16 @@
                 </terminals>
                 <inputs/>
                 <elementInformations>
-                    <elementInformation name="comment" show="1">NH00 50A</elementInformation>
+                    <elementInformation name="comment" show="1">50A</elementInformation>
                     <elementInformation name="label" show="1">-1F0</elementInformation>
                 </elementInformations>
                 <dynamic_texts>
-                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-50" y="-20" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_width="-1" uuid="{139df5dd-6e3a-4063-b5e5-eef846ffbd09}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
+                    <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-54.1057" y="-24" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" text_width="-1" uuid="{139df5dd-6e3a-4063-b5e5-eef846ffbd09}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
                         <text>-1F0</text>
                         <info_name>label</info_name>
                     </dynamic_elmt_text>
                     <dynamic_elmt_text frame="false" Halignment="AlignLeft" x="-54.1057" y="-12.5254" rotation="0" font="Sans Serif,7,-1,5,0,0,0,0,0,0,normal" text_width="-1" uuid="{ea376da3-026a-4815-827d-a9214914f5ac}" keep_visual_rotation="true" text_from="ElementInfo" Valignment="AlignTop">
-                        <text>NH00 50A</text>
+                        <text>50A</text>
                         <info_name>comment</info_name>
                     </dynamic_elmt_text>
                 </dynamic_texts>
