@@ -36,6 +36,15 @@ def dateiname(bmk):
     return bmk.lstrip("-")
 
 
+def code(bmk):
+    """Kurzkennung für Kurzlink und Geräte-Code: /G/<code>/ (z. B. 4F3).
+
+    Großbuchstaben, damit der QR-Code im kompakten Alphanumerik-Modus kodiert werden kann.
+    Muss über alle Anlagen eindeutig sein (prüft pruefe()).
+    """
+    return dateiname(bmk).upper()
+
+
 def werte_liste(element):
     """Werte als Liste (name, wert, status, notiz); Kurzform 'name: wert' erlaubt."""
     aus = []
@@ -101,6 +110,14 @@ def pruefe(d):
         for doc in t.get("dokumente") or []:
             if doc.get("datei") and not (w / t["_ordner"] / doc["datei"]).exists():
                 m.append(("fehler", f"Dokument fehlt: {doc['datei']}", t["_datei"]))
+    codes = {}
+    for aid, a in d["anlagen"].items():
+        for bmk, e in a["elemente"].items():
+            if bmk:
+                codes.setdefault(code(bmk), []).append(e["_datei"])
+    for c, dateien in codes.items():
+        if len(dateien) > 1:
+            m.append(("fehler", f"Kurzlink /G/{c}/ ist nicht eindeutig: {', '.join(dateien)}", dateien[0]))
     for aid, a in d["anlagen"].items():
         for b in a["plan"]:
             if b["spalten"] != (17, 60):

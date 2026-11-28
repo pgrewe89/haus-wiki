@@ -1,0 +1,165 @@
+"""Erzeugt die QR-Codes für den Schaltschrank (Vorlagen zum Drucken der Aufkleber).
+
+Aufruf:  python3 werkzeuge/codes.py [ausgabeordner]      (Standard: codes-ausgabe/)
+Benötigt zusätzlich: segno (pip install segno). Nur zum Erzeugen der Codes nötig,
+nicht für das Wiki selbst und nicht auf dem Pi.
+
+Erzeugt:
+  schild.svg        Hinweisschild für die Schranktür: WLAN + Doku öffnen (A6)
+  doku.svg/.png     QR-Code zur Startseite des Wikis
+  etiketten.svg     Bogen mit einem kleinen Code je BMK (A4), zum Ausschneiden/Abgleich
+  einzeln/<BMK>.svg/.png  je Element ein Code mit BMK darunter, z. B. für den Etikettendrucker
+
+Die Codes enthalten die Adresse aus wiki.yaml ("adresse") und den Kurzlink /G/<BMK>/.
+Die Kurzlinks erzeugt build.py; sie bleiben stabil, auch wenn sich Seiten im Wiki ändern.
+"""
+import html
+import io
+import sys
+from pathlib import Path
+
+import segno
+
+sys.path.insert(0, str(Path(__file__).parent))
+import daten  # noqa: E402
+
+WURZEL = Path(__file__).resolve().parent.parent
+
+# Geräte-Etikett: genau 1 TE breit (Teilungseinheit Reiheneinbaugerät, 17,5 mm), damit die
+# Codes im Raster der Hutschiene nebeneinander passen. QR 15 mm -> Modul ca. 0,5 mm.
+ETIKETT_B_MM = 17.5
+ETIKETT_H_MM = 21
+ETIKETT_QR_MM = 15
+SCHRIFT = "DejaVu Sans, Arial, Helvetica, sans-serif"
+
+
+def qr(text):
+    # Fehlerkorrektur M: verträgt Kratzer/Schmutz im Schrank, bleibt trotzdem klein.
+    return segno.make_qr(text, error="m", boost_error=False)
+
+
+def qr_pfad(code, x, y, kante):
+    """QR-Code als SVG-<path> an (x, y) mit Kantenlänge kante (inkl. 2 Module Rand)."""
+    matrix = list(code.matrix_iter(border=2))
+    n = len(matrix)
+    m = kante / n
+    teile = []
+    for zi, zeile in enumerate(matrix):
+        si = 0
+        while si < n:
+            if zeile[si]:
+                start = si
+                while si < n and zeile[si]:
+                    si += 1
+                teile.append(f"M{x + start * m:.3f} {y + zi * m:.3f}h{(si - start) * m:.3f}v{m:.3f}h{-(si - start) * m:.3f}z")
+            else:
+                si += 1
+    return f'<rect x="{x}" y="{y}" width="{kante}" height="{kante}" fill="#fff"/><path d="{"".join(teile)}" fill="#000"/>'
+
+
+def svg(breite, hoehe, inhalt):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{breite}mm" height="{hoehe}mm" '
+            f'viewBox="0 0 {breite} {hoehe}">\n<rect width="100%" height="100%" fill="#fff"/>\n{inhalt}\n</svg>\n')
+
+
+def text(x, y, inhalt, groesse, gewicht="normal", anker="middle"):
+    return (f'<text x="{x}" y="{y}" font-family="{SCHRIFT}" font-size="{groesse}" font-weight="{gewicht}" '
+            f'text-anchor="{anker}">{html.escape(inhalt)}</text>')
+
+
+def schild(adresse, wlan):
+    """A6-Hinweisschild. wlan: Inhalt des WLAN-QR-Codes oder None (Platzhalter)."""
+    b, h = 105, 148
+    teile = [
+        f'<rect x="3" y="3" width="{b - 6}" height="{h - 6}" rx="3" fill="none" stroke="#000" stroke-width="0.6"/>',
+        text(b / 2, 16, "Dokumentation Haustechnik", 6.2, "bold"),
+        text(b / 2, 23, "Schaltpläne, Geräte, Datenblätter – digital", 3.6),
+    ]
+    # 1. WLAN
+    teile.append(text(10, 35, "1. WLAN verbinden", 4.6, "bold", "start"))
+    if wlan:
+        teile.append(qr_pfad(qr(wlan), 10, 38, 34))
+    else:
+        teile.append('<rect x="10" y="38" width="34" height="34" fill="none" stroke="#888" '
+                     'stroke-width="0.4" stroke-dasharray="2 1.5"/>')
+        teile.append(text(27, 54, "folgt", 3.6))
+    teile.append(text(49, 48, "WLAN „Haus-Doku“", 3.6, "normal", "start"))
+    teile.append(text(49, 54, "Code mit der Handy-", 3.2, "normal", "start"))
+    teile.append(text(49, 58.5, "Kamera scannen.", 3.2, "normal", "start"))
+    teile.append(text(49, 64, "Im Hausnetz nicht nötig.", 3.2, "normal", "start"))
+    # 2. Doku
+    teile.append(text(10, 86, "2. Doku öffnen", 4.6, "bold", "start"))
+    teile.append(qr_pfad(qr(adresse.upper() + "/"), 10, 89, 34))
+    teile.append(text(49, 99, "Startseite mit dem", 3.2, "normal", "start"))
+    teile.append(text(49, 103.5, "Schaltplan.", 3.2, "normal", "start"))
+    teile.append(text(49, 110, adresse.replace("http://", ""), 3.2, "bold", "start"))
+    # Hinweis Geräte-Codes
+    teile.append(text(b / 2, 133, "Tipp: Die kleinen Codes an den Geräten", 3.3))
+    teile.append(text(b / 2, 137.5, "führen direkt zur jeweiligen Geräteseite.", 3.3))
+    return svg(b, h, "\n".join(teile))
+
+
+def etikett_inhalt(code_text, bmk, x=0, y=0):
+    """Etikett 1 TE breit: Code oben mittig, BMK darunter."""
+    rand = (ETIKETT_B_MM - ETIKETT_QR_MM) / 2
+    return (qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM)
+            + text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.2, bmk, 3.6, "bold"))
+
+
+def etikett(code_text, bmk):
+    """Einzelnes Etikett als eigene Datei, z. B. für den Etikettendrucker."""
+    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk))
+
+
+def bogen(eintraege):
+    """A4-Bogen: Etiketten lückenlos im TE-Raster (17,5 mm), Schnittlinien hellgrau.
+    In 100 % drucken (nicht "an Seite anpassen"), sonst stimmt die Breite nicht."""
+    b, h, rand = 210, 297, 17.5
+    spalten = int((b - 2 * rand) // ETIKETT_B_MM)
+    teile = [text(rand, 12, "Geräte-Codes Haus-Wiki · je Etikett 1 TE (17,5 mm) · in 100 % drucken",
+                  3.2, "bold", "start")]
+    for i, (code_text, bmk, bez) in enumerate(eintraege):
+        x = rand + (i % spalten) * ETIKETT_B_MM
+        y = rand + (i // spalten) * ETIKETT_H_MM
+        teile.append(f'<g><title>{html.escape(bmk + " " + (bez or ""))}</title>'
+                     f'<rect x="{x}" y="{y}" width="{ETIKETT_B_MM}" height="{ETIKETT_H_MM}" fill="none" '
+                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, x, y)}</g>')
+    return svg(b, h, "\n".join(teile))
+
+
+def png(code_text, ziel):
+    puffer = io.BytesIO()
+    qr(code_text).save(puffer, kind="png", scale=20, border=2)
+    ziel.write_bytes(puffer.getvalue())
+
+
+def main():
+    aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe"
+    d = daten.lade(WURZEL)
+    adresse = (d["wiki"].get("adresse") or "").rstrip("/")
+    if not adresse:
+        sys.exit("wiki.yaml: 'adresse' fehlt")
+    # Großgeschrieben passt die Adresse in den Alphanumerik-Modus: kleinerer Code, gleiche Wirkung.
+    basis = adresse.upper()
+    wlan = d["wiki"].get("wlan_qr")  # wird gesetzt, sobald das WLAN eingerichtet ist (nicht im Repo)
+
+    (aus / "einzeln").mkdir(parents=True, exist_ok=True)
+    (aus / "schild.svg").write_text(schild(adresse, wlan), encoding="utf-8")
+    (aus / "doku.svg").write_text(svg(40, 40, qr_pfad(qr(basis + "/"), 0, 0, 40)), encoding="utf-8")
+    png(basis + "/", aus / "doku.png")
+
+    eintraege = []
+    for a in d["anlagen"].values():
+        for bmk, e in sorted(a["elemente"].items(), key=lambda kv: (kv[1].get("blatt") or 0, kv[0])):
+            c = daten.code(bmk)
+            inhalt = f"{basis}/G/{c}"
+            eintraege.append((inhalt, bmk, e.get("bezeichnung")))
+            (aus / "einzeln" / f"{c}.svg").write_text(etikett(inhalt, bmk), encoding="utf-8")
+            png(inhalt, aus / "einzeln" / f"{c}.png")
+    (aus / "etiketten.svg").write_text(bogen(eintraege), encoding="utf-8")
+    print(f"{len(eintraege)} Geräte-Codes + Schild -> {aus}")
+    print(f"Beispiel: {eintraege[0][0]}  (QR Version {qr(eintraege[0][0]).version}, {qr(eintraege[0][0]).mode})")
+
+
+if __name__ == "__main__":
+    main()

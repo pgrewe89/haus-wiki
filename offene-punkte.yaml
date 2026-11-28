@@ -10,3 +10,9 @@
 - text: "Potentialausgleichsschiene (PAS) im Heizungsraum links neben dem Kellerfenster, geerdet über Kreuzerder außen (Pascal, 28.11.2026). Im Plan 2× PAS gezeichnet: ist das dieselbe Schiene? Kreuzerder-Anschluss dokumentieren."
   bezug: verteilung/1
   status: offen
+- text: "Fritzbox: für claude-pi „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ aktivieren (192.168.188.90). Die Adresse steckt in allen QR-Codes am Schrank."
+  bezug: codes
+  status: erledigt
+- text: "WLAN „Haus-Doku“ für Fremdfirmen: Der Pi hängt noch im WLAN (Stand 28.11.2026) und kann so kein eigenes WLAN aufmachen. Sobald er per Netzwerkkabel angeschlossen ist: Empfang am Schaltschrank prüfen, dann WLAN nach Absprache einrichten."
+  bezug: codes
+  status: offen
