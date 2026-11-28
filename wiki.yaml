@@ -2,5 +2,9 @@ titel: Haus-Wiki
 # Für den Link "Datei bearbeiten" auf jeder Seite (nur zum Bearbeiten, nicht für den Betrieb nötig).
 repo_url: https://github.com/pgrewe89/haus-wiki
 zweig: main
+# Adresse des Wikis im Heimnetz. Steckt in den QR-Codes am Schaltschrank (werkzeuge/codes.py).
+# Nach dem Aufkleben nicht mehr ändern, sonst müssen alle Codes neu. Der Pi braucht dafür
+# in der Fritzbox "immer die gleiche IPv4-Adresse".
+adresse: http://192.168.188.90:8080
 anlagen:
   - verteilung

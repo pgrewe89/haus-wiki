@@ -200,6 +200,10 @@ def main():
             schreibe(f"{aid}/{e['_name']}.html", "element.html", anlage=a, e=e,
                      vorkommen=vorkommen.get(bmk, []), typ=d["typen"].get(e.get("typ")))
             anzahl += 1
+            # Kurzlink für die Codes am Schrank: /G/4F3/ -> Elementseite. Bleibt stabil,
+            # auch wenn sich Ordner oder Seitennamen ändern; aufgeklebte Codes müssen nie neu.
+            schreibe(f"G/{daten.code(bmk)}/index.html", "kurzlink.html",
+                     ziel=f"{aid}/{e['_name']}.html", titel=bmk)
         schreibe(f"{aid}/index.html", "anlage.html", anlage=a)
 
     for tid, t in d["typen"].items():

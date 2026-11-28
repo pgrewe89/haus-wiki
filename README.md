@@ -64,6 +64,17 @@ Ablauf einer Planänderung:
 3. `python3 werkzeuge/check.py` zeigt Abweichungen zwischen Plan und Daten.
 4. `python3 werkzeuge/build.py` und Sichtprüfung der Blätter.
 
+## Codes am Schaltschrank
+
+Die Doku ist rein digital; am Schrank hängen nur Codes, die hinführen:
+
+- **Hinweisschild** an der Tür: QR-Code fürs WLAN „Haus-Doku“ (für Fremdfirmen) und QR-Code zur Startseite.
+- **Geräte-Codes** auf den BMK-Schildern: führen über den Kurzlink `/G/<BMK>/` direkt zur Geräteseite.
+
+Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die Codes selbst
+`python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen). Ein neues Element bekommt
+automatisch einen Kurzlink; aufgeklebte Codes bleiben gültig, solange `adresse` gleich bleibt.
+
 ## Bauen
 
 ```

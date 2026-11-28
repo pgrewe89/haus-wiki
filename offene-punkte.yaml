@@ -10,3 +10,12 @@
 - text: "Potentialausgleichsschiene (PAS) im Heizungsraum links neben dem Kellerfenster, geerdet über Kreuzerder außen (Pascal, 28.11.2026). Im Plan 2× PAS gezeichnet: ist das dieselbe Schiene? Kreuzerder-Anschluss dokumentieren."
   bezug: verteilung/1
   status: offen
+- text: "Fritzbox: für claude-pi „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ aktivieren (192.168.188.90). Die Adresse steckt in allen QR-Codes am Schrank."
+  bezug: codes
+  status: offen
+- text: "WLAN „Haus-Doku“ für Fremdfirmen: Ist der Pi per LAN-Kabel oder WLAN angebunden? Steht er im Technikraum oder wie gut ist dort der Empfang? Einrichtung erst nach Absprache."
+  bezug: codes
+  status: offen
+- text: "Etiketten für die Geräte-Codes: Welcher Etikettendrucker bzw. welche Etikettengröße? Danach Größe der Codes festlegen (Vorschlag 12 mm)."
+  bezug: codes
+  status: offen

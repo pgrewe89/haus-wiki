@@ -2,6 +2,14 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## QR-Codes für den Schaltschrank (28.11.2026)
+
+- Kurzlinks je Element: `/G/<BMK>/` (z. B. http://192.168.188.90:8080/G/4F3/) leitet auf die Geräteseite weiter. Die Codes am Schrank zeigen nur auf diese Kurzlinks und bleiben gültig, auch wenn sich Seiten im Wiki ändern.
+- `wiki.yaml`: neue Angabe `adresse` (Adresse des Wikis, steckt in den Codes).
+- Neues Werkzeug `werkzeuge/codes.py`: erzeugt das Hinweisschild für die Schranktür (WLAN + Doku öffnen), den Doku-Code und je BMK einen kleinen Code mit Beschriftung. Braucht zusätzlich `segno`, nur zum Erzeugen, nicht auf dem Pi.
+- `check.py` meldet, wenn ein Kurzlink über mehrere Anlagen nicht eindeutig ist.
+- Prüfliste: feste IP des Pi, WLAN „Haus-Doku“ und Etikettendrucker ergänzt.
+
 ## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
 
 - Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
