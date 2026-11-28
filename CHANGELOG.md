@@ -13,6 +13,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 - -1F3, -1F4: Siemens 5SG7133 (D02, 63 A) mit D02-Sicherungen 32 A, **geprüft** (Bestätigung Pascal); neuer Gerätetyp `siemens-5sg7133`; Foto hinterlegt.
 - -1S1, -1S2: Hager SH363N 63 A per Foto **geprüft**; -1X1 Klemmblock (L1–L3, N, PE) **geprüft**, Hersteller fehlt noch; Fotos hinterlegt.
 - -1W2 (PEN im HAK → PAS) und -1W3 (Überspannungsschutz → PAS): Anfang und Ende eingetragen, **geprüft** (Angabe Pascal). PAS im Heizungsraum, Erdung über Kreuzerder.
+- Korrektur: -1W2 und -1W3 sind NYY-O 1x16 mm² (im Plan stand NYY-J); im Plan korrigiert.
 
 ## Pi-Einrichtung (27.10.2026)
 

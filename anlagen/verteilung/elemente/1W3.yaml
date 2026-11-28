@@ -2,12 +2,12 @@ bmk: "-1W3"
 bezeichnung: "Erdungsleitung Überspannungsschutz → PAS"
 art: kabel
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Angaben Pascal 28.11.2026"
 
 werte:
-  kabeltyp: { wert: "NYY-J", status: ungeprueft }
-  aufbau: { wert: "1x16mm²", status: ungeprueft }
+  kabeltyp: { wert: "NYY-O", status: geprueft, notiz: "Pascal, 28.11.2026; im alten Plan stand NYY-J" }
+  aufbau: { wert: "1x16mm²", status: geprueft, notiz: "Pascal, 28.11.2026" }
   anfang: { wert: "-1F2 Überspannungsschutz, PE/Erdungsanschluss", status: geprueft, notiz: "Pascal, 28.11.2026" }
   ende: { wert: "PAS im Heizungsraum, links neben dem Kellerfenster", status: geprueft, notiz: "Pascal, 28.11.2026" }
 
@@ -20,4 +20,3 @@ dokumente: []
 
 offene_punkte:
   - "Wird erst mit dem Einbau von -1F2 angeschlossen."
-  - "Kabeltyp und Querschnitt am Kabel ablesen (Aufdruck)."
