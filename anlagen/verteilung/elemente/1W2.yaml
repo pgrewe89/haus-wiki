@@ -6,7 +6,7 @@ status: geprueft
 quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Angaben Pascal 28.11.2026"
 
 werte:
-  kabeltyp: { wert: "NYY-O", status: geprueft, notiz: "Pascal, 28.11.2026; im alten Plan stand NYY-J" }
+  kabeltyp: { wert: "NYY-J", status: geprueft, notiz: "Pascal, 28.11.2026" }
   aufbau: { wert: "1x16mm²", status: geprueft, notiz: "Pascal, 28.11.2026" }
   anfang: { wert: "-1F0 HAK, PEN-Schiene (schwarzes Kabel rechts)", status: geprueft, notiz: "Pascal, 28.11.2026" }
   ende: { wert: "PAS im Heizungsraum, links neben dem Kellerfenster", status: geprueft, notiz: "Pascal, 28.11.2026" }
