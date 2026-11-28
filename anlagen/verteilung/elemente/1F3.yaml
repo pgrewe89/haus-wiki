@@ -2,19 +2,21 @@ bmk: "-1F3"
 bezeichnung: "D02-Sicherungstrenner Wärmepumpe"
 art: sicherungstrenner
 blatt: 1
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Foto vor Ort 28.11.2026"
 
 werte:
-  bemessung: { wert: "D02 32A", status: ungeprueft }
+  bemessung: { wert: "D02 32A", status: geprueft, notiz: "Pascal, 28.11.2026: Sicherungseinsätze wie im Plan (Farbe auf dem Foto nicht erkennbar)" }
+  geraet: { wert: "Siemens 5SG7133, D02, 3-polig, 63 A", status: geprueft, notiz: "Aufdruck; 63 A ist die Bemessung des Trenners, nicht der Sicherung" }
 
-typ: null
+typ: siemens-5sg7133
 seriennummer: null
 einbaudatum: null
 
 unterplaene: [verteilung/2]
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Reihe -1P2/-1F3/-1F4 (28.11.2026)", datei: zeile-d02-2026-11-28.jpg }
 
 offene_punkte: []

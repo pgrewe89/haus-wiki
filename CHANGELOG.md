@@ -10,6 +10,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 - -1F2 Überspannungsschutz: DEHNshield ZP Basic 909 396 per Foto bestätigt (Gerätedaten **geprüft**), noch nicht eingebaut; Fotos hinterlegt.
 - -1P1 und -1P3 (Z1, Z2): Zählersetzung durch Westnetz am 03.12.2026 vermerkt.
 - -1P2 ESS-Smartmeter: Carlo Gavazzi EM540 (im Plan "Victron EM540"), SN KX0630161001A, **geprüft**; neuer Gerätetyp `carlo-gavazzi-em540`; Foto hinterlegt.
+- -1F3, -1F4: Siemens 5SG7133 (D02, 63 A) mit D02-Sicherungen 32 A, **geprüft** (Bestätigung Pascal); neuer Gerätetyp `siemens-5sg7133`; Foto hinterlegt.
 
 ## Pi-Einrichtung (27.10.2026)
 
