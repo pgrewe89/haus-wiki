@@ -8,6 +8,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 - -1W1: Anfang am HAK eingetragen (Etikett am Kabel), noch ungeprüft.
 - -1F1 SLS-Schalter: ABB S751/3-E35 (35 A, 25 kA) per Foto bestätigt, **geprüft**; Foto hinterlegt.
 - -1F2 Überspannungsschutz: DEHNshield ZP Basic 909 396 per Foto bestätigt (Gerätedaten **geprüft**), noch nicht eingebaut; Fotos hinterlegt.
+- -1P1 und -1P3 (Z1, Z2): Zählersetzung durch Westnetz am 03.12.2026 vermerkt.
 
 ## Pi-Einrichtung (27.10.2026)
 
