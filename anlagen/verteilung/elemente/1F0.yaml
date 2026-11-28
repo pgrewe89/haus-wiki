@@ -6,9 +6,10 @@ status: geprueft
 quelle: "Foto vor Ort 28.11.2026 (Pascal); im Plan ohne BMK, nur \"HAK\" und \"50A\""
 
 werte:
+  ort: { wert: "Keller, Technikraum", status: geprueft, notiz: "Pascal, 28.11.2026" }
   bemessung: { wert: "NH00 50A", status: geprueft }
   sicherungseinsatz: { wert: "EFEN NH 00 gL/gI 50A, 500V~, 120kA, IEC 269-2, Art.-Nr. 350130090", status: geprueft, notiz: "3 Stück (L1–L3), laut Foto" }
-  abgang: { wert: "-1W1 NYM-J 5x16mm² zum Zählerschrank (Kabel oben, Etikett -1W1)", status: ungeprueft, notiz: "Etikett auf dem Foto nur schräg lesbar" }
+  abgang: { wert: "-1W1 NYM-J 5x16mm² zum Zählerschrank (Kabel oben, Etikett -1W1)", status: geprueft, notiz: "von Pascal bestätigt" }
   erdung: { wert: "Schwarzes Kabel rechts an der PEN-Schiene = -1W2 zur PAS", status: geprueft, notiz: "Pascal, 28.11.2026" }
   netzform: { wert: "PEN-Aufteilung im HAK (N blau und PE grün-gelb von -1W1 gemeinsam auf der PEN-Schiene)", status: ungeprueft, notiz: "aus dem Foto abgeleitet" }
 

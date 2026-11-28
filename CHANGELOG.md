@@ -5,7 +5,8 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 ## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
 
 - Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
-- -1W1: Anfang am HAK eingetragen (Etikett am Kabel), noch ungeprüft.
+- -1W1: NYM-J 5x16 mm² vom HAK zum Schienensystem des Zählerschranks, **geprüft**.
+- Einbauort: Zählerschrank und HAK im Keller, Technikraum.
 - -1F1 SLS-Schalter: ABB S751/3-E35 (35 A, 25 kA) per Foto bestätigt, **geprüft**; Foto hinterlegt.
 - -1F2 Überspannungsschutz: DEHNshield ZP Basic 909 396 per Foto bestätigt (Gerätedaten **geprüft**), noch nicht eingebaut; Fotos hinterlegt.
 - -1P1 und -1P3 (Z1, Z2): Zählersetzung durch Westnetz am 03.12.2026 vermerkt. Bisheriger Zähler (efr, Nr. 1 EFR23 7510 0152) in der Prüfliste vermerkt.

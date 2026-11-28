@@ -4,9 +4,6 @@
 - text: "Elemente ohne BMK im Plan: Schiene, 2× PAS (HAK ist jetzt -1F0). BMK vergeben?"
   bezug: verteilung/1
   status: offen
-- text: "Einbauort der Hauptverteilung eintragen (anlagen/verteilung/anlage.yaml, Feld ort)."
-  bezug: verteilung
-  status: offen
 - text: "Bisheriger Zähler efr SGM-D4-A920N (Zweirichtungszähler, Nr. 1 EFR23 7510 0152, Bj. 2023) wird am 03.12.2026 von Westnetz durch Z1/Z2 ersetzt. Endstand beim Ausbau notieren oder fotografieren."
   bezug: verteilung/1
   status: offen
