@@ -2,6 +2,11 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## Vorbereitung Zählerplatz-Umbau (29.11.2026)
+
+- Prüfliste: vier neue Punkte zum Umbau vor dem Westnetz-Termin am 03.12.2026 (eingetragener Fachbetrieb, Typen der Vaillant-Wärmepumpe, §14a-Anbindung per EEBus/Relais, Dokumentation von RfZ und APZ nach dem Einbau).
+- Noch keine Änderung am Schaltplan: RfZ, APZ und die Steuerleitung werden eingezeichnet, sobald sie verbaut sind.
+
 ## QR-Codes für den Schaltschrank (28.11.2026)
 
 - Kurzlinks je Element: `/G/<BMK>/` (z. B. http://192.168.188.90:8080/G/4F3/) leitet auf die Geräteseite weiter. Die Codes am Schrank zeigen nur auf diese Kurzlinks und bleiben gültig, auch wenn sich Seiten im Wiki ändern.
