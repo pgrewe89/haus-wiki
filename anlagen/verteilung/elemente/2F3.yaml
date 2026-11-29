@@ -18,4 +18,4 @@ dokumente: []
 
 offene_punkte:
   - 'Widerspruch im Plan: Beschriftung "C16A", Beschreibung "Leitungsschutzschalter B16A". Charakteristik am Gerät ablesen.'
-etikett: "Wärmepumpe"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "WP"           # Kurztext auf dem Beschriftungsstreifen am Schrank

@@ -7,8 +7,9 @@ nicht für das Wiki selbst und nicht auf dem Pi.
 Erzeugt:
   schild.svg        Hinweisschild für die Schranktür: WLAN + Doku öffnen (A6)
   doku.svg/.png     QR-Code zur Startseite des Wikis
-  etiketten.svg     Bogen mit einem kleinen Code je BMK (A4), zum Ausschneiden/Abgleich
-  einzeln/<BMK>.svg/.png  je Element ein Code mit BMK darunter, z. B. für den Etikettendrucker
+  nur mit --geraete-codes (zurzeit nicht genutzt, Beschriftung macht werkzeuge/streifen.py):
+  etiketten.svg     Bogen mit einem kleinen Code je BMK (A4)
+  einzeln/<BMK>.svg/.png  je Element ein Code mit BMK darunter
 
 Die Codes enthalten die Adresse aus wiki.yaml ("adresse") und den Kurzlink /G/<BMK>/.
 Die Kurzlinks erzeugt build.py; sie bleiben stabil, auch wenn sich Seiten im Wiki ändern.
@@ -96,8 +97,8 @@ def schild(adresse, wlan):
     teile.append(text(49, 103.5, "Schaltplan.", 3.2, "normal", "start"))
     teile.append(text(49, 110, adresse.replace("http://", ""), 3.2, "bold", "start"))
     # Hinweis Geräte-Codes
-    teile.append(text(b / 2, 133, "Tipp: Die kleinen Codes an den Geräten", 3.3))
-    teile.append(text(b / 2, 137.5, "führen direkt zur jeweiligen Geräteseite.", 3.3))
+    teile.append(text(b / 2, 133, "Die Kennzeichen über den Geräten (z. B. -4F3)", 3.3))
+    teile.append(text(b / 2, 137.5, "stehen genauso im Schaltplan.", 3.3))
     return svg(b, h, "\n".join(teile))
 
 
@@ -165,7 +166,9 @@ def png(code_text, ziel):
 
 
 def main():
-    aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe"
+    argumente = [a for a in sys.argv[1:] if not a.startswith("--")]
+    geraete_codes = "--geraete-codes" in sys.argv  # kleine QR-Etiketten je Gerät (zurzeit nicht genutzt)
+    aus = Path(argumente[0]) if argumente else WURZEL / "codes-ausgabe"
     d = daten.lade(WURZEL)
     adresse = (d["wiki"].get("adresse") or "").rstrip("/")
     if not adresse:
@@ -176,11 +179,15 @@ def main():
     pw = os.environ.get("HAUS_DOKU_WLAN")
     wlan = f"WIFI:T:WPA;S:Haus-Doku;P:{pw};;" if pw else None
 
-    (aus / "einzeln").mkdir(parents=True, exist_ok=True)
+    aus.mkdir(parents=True, exist_ok=True)
     (aus / "schild.svg").write_text(schild(adresse, wlan), encoding="utf-8")
     (aus / "doku.svg").write_text(svg(40, 40, qr_pfad(qr(basis + "/"), 0, 0, 40)), encoding="utf-8")
     png(basis + "/", aus / "doku.png")
+    print(f"Schild + Doku-Code -> {aus}")
+    if not geraete_codes:
+        return
 
+    (aus / "einzeln").mkdir(parents=True, exist_ok=True)
     eintraege = []
     for a in d["anlagen"].values():
         for bmk, e in sorted(a["elemente"].items(), key=lambda kv: (kv[1].get("blatt") or 0, kv[0])):
@@ -194,7 +201,6 @@ def main():
             png(inhalt, aus / "einzeln" / f"{c}.png")
     (aus / "etiketten.svg").write_text(bogen(eintraege), encoding="utf-8")
     print(f"{len(eintraege)} Geräte-Codes + Schild -> {aus}")
-    print(f"Beispiel: {eintraege[0][0]}  (QR Version {qr(eintraege[0][0]).version}, {qr(eintraege[0][0]).mode})")
 
 
 if __name__ == "__main__":

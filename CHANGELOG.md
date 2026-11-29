@@ -4,7 +4,8 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## WLAN „Haus-Doku“ (29.11.2026)
 
-- Geräte-Etiketten mit Kurztext: neues Feld `etikett` je Element (max. 2 kurze Zeilen), erscheint unter BMK und QR-Code. Etikett jetzt 17,5 × 27 mm.
+- Beschriftungsstreifen zum Aufkleben über die Geräte: `werkzeuge/streifen.py` liest Reihen und Gerätebreiten (TE) aus der Schaltschrankansicht (Blatt 5); je Feld BMK + Kurztext aus dem neuen Feld `etikett`.
+- Kleine QR-Codes je Gerät nicht mehr im Standard (nur noch mit `codes.py --geraete-codes`); das Schild verweist stattdessen auf die Kennzeichen.
 
 - Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
 - `deploy/haus-doku-wlan.sh`: richtet am Pi das WLAN „Haus-Doku“ ein. Besucher erreichen das Wiki und das Internet, aber nichts im Heimnetz und keine anderen Dienste auf dem Pi.

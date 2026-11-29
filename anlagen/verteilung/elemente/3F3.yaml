@@ -17,4 +17,4 @@ links: []
 dokumente: []
 
 offene_punkte: []
-etikett: "ESS"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "ESS"           # Kurztext auf dem Beschriftungsstreifen am Schrank

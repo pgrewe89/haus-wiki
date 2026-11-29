@@ -20,4 +20,4 @@ dokumente: []
 
 offene_punkte:
   - "Wird erst mit dem Einbau von -1F2 angeschlossen."
-etikett: "Überspannung → PAS"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "Überspannung → PAS"           # Kurztext auf dem Beschriftungsstreifen am Schrank

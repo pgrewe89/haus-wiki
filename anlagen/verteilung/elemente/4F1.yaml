@@ -17,4 +17,4 @@ dokumente: []
 
 offene_punkte:
   - "Bemessung (Nennstrom, Charakteristik, Bemessungsfehlerstrom) fehlt im Plan."
-etikett: "Garten"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "Garten"           # Kurztext auf dem Beschriftungsstreifen am Schrank

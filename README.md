@@ -45,7 +45,7 @@ typ: null                 # Verweis auf typen/<id>, z. B. abb-s201
 seriennummer: null
 einbaudatum: null
 links: []                 # - { titel: Weboberfläche, url: "http://..." }
-etikett: "Wallbox"        # Kurztext auf dem QR-Etikett am Schrank (max. 2 kurze Zeilen)
+etikett: "Wallbox"        # Kurztext auf dem Beschriftungsstreifen am Schrank
 dokumente: []             # - { titel: Foto, datei: foto.jpg }  (liegt in dokumente/verteilung/4F3/)
 offene_punkte:
   - "Bemessung B25A gegen Zuleitung -4W2 prüfen."
@@ -70,7 +70,9 @@ Ablauf einer Planänderung:
 Die Doku ist rein digital; am Schrank hängen nur Codes, die hinführen:
 
 - **Hinweisschild** an der Tür: QR-Code fürs WLAN „Haus-Doku“ (für Fremdfirmen) und QR-Code zur Startseite.
-- **Geräte-Codes** auf den BMK-Schildern: führen über den Kurzlink `/G/<BMK>/` direkt zur Geräteseite.
+- **Beschriftungsstreifen** über den Geräten: BMK + Kurztext (`etikett` in der Element-YAML), je Feld so breit wie das
+  Gerät (TE aus der Schaltschrankansicht). Erzeugt mit `python3 werkzeuge/streifen.py`.
+- Kurzlinks `/G/<BMK>/` gibt es weiterhin (z. B. für spätere Geräte-Codes, `codes.py --geraete-codes`).
 
 Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die Codes selbst
 `python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen; WLAN-Code fürs Schild mit `HAUS_DOKU_WLAN='passwort'` davor). Ein neues Element bekommt

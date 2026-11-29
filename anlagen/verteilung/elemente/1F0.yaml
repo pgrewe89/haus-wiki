@@ -22,4 +22,4 @@ dokumente:
   - { titel: "Foto HAK geöffnet (28.11.2026)", datei: hak-2026-11-28.jpg }
 
 offene_punkte: []
-etikett: "HAK"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "HAK"           # Kurztext auf dem Beschriftungsstreifen am Schrank

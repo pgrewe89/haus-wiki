@@ -18,4 +18,4 @@ dokumente: []
 
 offene_punkte:
   - 'Bezeichnung im Plan "2609696 S203": Bedeutung der Nummer 2609696 klären.'
-etikett: "PV-WR"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)
+etikett: "PV-WR"           # Kurztext auf dem Beschriftungsstreifen am Schrank
