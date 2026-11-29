@@ -13,6 +13,6 @@
 - text: "Fritzbox: für claude-pi „Diesem Netzwerkgerät immer die gleiche IPv4-Adresse zuweisen“ aktivieren (192.168.188.90). Die Adresse steckt in allen QR-Codes am Schrank."
   bezug: codes
   status: erledigt
-- text: "WLAN „Haus-Doku“ für Fremdfirmen: Der Pi hängt noch im WLAN (Stand 28.11.2026) und kann so kein eigenes WLAN aufmachen. Sobald er per Netzwerkkabel angeschlossen ist: Empfang am Schaltschrank prüfen, dann WLAN nach Absprache einrichten."
+- text: "WLAN „Haus-Doku“: Skript deploy/haus-doku-wlan.sh mit sudo ausführen, dann am Schaltschrank mit Android und iPhone testen (Empfang, Meldung „kein Internet“ → verbunden bleiben, Codes öffnen). Danach WLAN-Code aufs Schild."
   bezug: codes
   status: offen
