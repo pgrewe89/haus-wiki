@@ -80,8 +80,8 @@ kleines WLAN auf. Darüber erreicht man nur das Wiki (Port 8080), nicht das Heim
 Einrichten bzw. entfernen (einmalig, braucht sudo):
 
 ```
-sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh 'WLAN-PASSWORT'
-sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh --entfernen
+sudo bash /home/claude/haus-wiki/deploy/haus-doku-wlan.sh 'WLAN-PASSWORT'
+sudo bash /home/claude/haus-wiki/deploy/haus-doku-wlan.sh --entfernen
 ```
 
 Das Passwort steht nicht im Repo; es steckt nur im WLAN-Code auf dem Schild.
