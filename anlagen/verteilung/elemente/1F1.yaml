@@ -20,3 +20,4 @@ dokumente:
   - { titel: "Foto Frontseite (28.11.2026)", datei: sls-2026-11-28.jpg }
 
 offene_punkte: []
+etikett: "SLS 35A"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)

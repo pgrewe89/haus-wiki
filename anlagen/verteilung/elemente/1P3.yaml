@@ -19,3 +19,4 @@ dokumente: []
 offene_punkte:
   - 'BMK steht im Plan ohne führendes Minus ("1P3"). In QElectroTech korrigieren.'
   - "Zähler wird am 03.12.2026 von Westnetz gesetzt; danach Foto vom Typenschild und Zählernummer ablesen."
+etikett: "Zähler Z2 Haus"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)

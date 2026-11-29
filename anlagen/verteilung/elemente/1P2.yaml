@@ -21,3 +21,4 @@ dokumente:
 
 offene_punkte:
   - "Im Display leuchtet ein Warndreieck. Bedeutung im Menü des Zählers nachsehen (z. B. Drehfeld/Alarm)."
+etikett: "ESS-Smartmeter"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)

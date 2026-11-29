@@ -45,6 +45,7 @@ typ: null                 # Verweis auf typen/<id>, z. B. abb-s201
 seriennummer: null
 einbaudatum: null
 links: []                 # - { titel: Weboberfläche, url: "http://..." }
+etikett: "Wallbox"        # Kurztext auf dem QR-Etikett am Schrank (max. 2 kurze Zeilen)
 dokumente: []             # - { titel: Foto, datei: foto.jpg }  (liegt in dokumente/verteilung/4F3/)
 offene_punkte:
   - "Bemessung B25A gegen Zuleitung -4W2 prüfen."

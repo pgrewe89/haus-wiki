@@ -18,3 +18,4 @@ dokumente:
   - { titel: "Foto ohne Abdeckung (28.11.2026)", datei: offen-2026-11-28.jpg }
 
 offene_punkte: []
+etikett: "Klemmen nach Z1"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)

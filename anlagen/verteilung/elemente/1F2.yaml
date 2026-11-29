@@ -28,3 +28,4 @@ dokumente:
 
 offene_punkte:
   - "Nach dem Einbau: Foto im eingebauten Zustand, Einbaudatum eintragen, dann Status geprüft."
+etikett: "Überspannung"           # Kurztext unter dem QR-Code am Schrank (max. 2 kurze Zeilen)

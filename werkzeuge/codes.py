@@ -29,8 +29,9 @@ WURZEL = Path(__file__).resolve().parent.parent
 # Geräte-Etikett: genau 1 TE breit (Teilungseinheit Reiheneinbaugerät, 17,5 mm), damit die
 # Codes im Raster der Hutschiene nebeneinander passen. QR 15 mm -> Modul ca. 0,5 mm.
 ETIKETT_B_MM = 17.5
-ETIKETT_H_MM = 21
+ETIKETT_H_MM = 27      # QR + BMK + zwei Zeilen Kurztext ("etikett" in der Element-YAML)
 ETIKETT_QR_MM = 15
+KURZ_SCHRIFT_MM = 2.3  # ca. 6,5 pt; wird bei Bedarf bis 1,8 mm verkleinert
 SCHRIFT = "DejaVu Sans, Arial, Helvetica, sans-serif"
 
 
@@ -100,16 +101,45 @@ def schild(adresse, wlan):
     return svg(b, h, "\n".join(teile))
 
 
-def etikett_inhalt(code_text, bmk, x=0, y=0):
-    """Etikett 1 TE breit: Code oben mittig, BMK darunter."""
+def _breite(zeile, groesse):
+    """Grobe Textbreite in mm für eine serifenlose Schrift (Mittelwert je Zeichen)."""
+    return len(zeile) * 0.64 * groesse
+
+
+def umbrechen(kurz, max_breite=ETIKETT_B_MM - 1.0, max_zeilen=2):
+    """Kurztext auf max. 2 Zeilen umbrechen; Schrift wird verkleinert, bis es passt."""
+    groesse = KURZ_SCHRIFT_MM
+    while True:
+        zeilen, akt = [], ""
+        for wort in kurz.split():
+            probe = f"{akt} {wort}".strip()
+            if _breite(probe, groesse) <= max_breite or not akt:
+                akt = probe
+            else:
+                zeilen.append(akt)
+                akt = wort
+        zeilen.append(akt)
+        passt = len(zeilen) <= max_zeilen and all(_breite(z, groesse) <= max_breite for z in zeilen)
+        if passt or groesse <= 1.8:
+            return zeilen[:max_zeilen], groesse, passt
+        groesse = round(groesse - 0.1, 2)
+
+
+def etikett_inhalt(code_text, bmk, kurz=None, x=0, y=0):
+    """Etikett 1 TE breit: Code oben mittig, BMK darunter, darunter bis zu 2 Zeilen Kurztext."""
     rand = (ETIKETT_B_MM - ETIKETT_QR_MM) / 2
-    return (qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM)
-            + text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.2, bmk, 3.6, "bold"))
+    teile = [qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM),
+             text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.0, bmk, 3.6, "bold")]
+    if kurz:
+        zeilen, groesse, _ = umbrechen(kurz)
+        for i, z in enumerate(zeilen):
+            teile.append(text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 7.0 + i * (groesse + 0.5), z, groesse))
+    return "".join(teile)
 
 
-def etikett(code_text, bmk):
+def etikett(code_text, bmk, kurz=None):
     """Einzelnes Etikett als eigene Datei, z. B. für den Etikettendrucker."""
-    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk))
+    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk, kurz))
 
 
 def bogen(eintraege):
@@ -119,12 +149,12 @@ def bogen(eintraege):
     spalten = int((b - 2 * rand) // ETIKETT_B_MM)
     teile = [text(rand, 12, "Geräte-Codes Haus-Wiki · je Etikett 1 TE (17,5 mm) · in 100 % drucken",
                   3.2, "bold", "start")]
-    for i, (code_text, bmk, bez) in enumerate(eintraege):
+    for i, (code_text, bmk, bez, kurz) in enumerate(eintraege):
         x = rand + (i % spalten) * ETIKETT_B_MM
         y = rand + (i // spalten) * ETIKETT_H_MM
         teile.append(f'<g><title>{html.escape(bmk + " " + (bez or ""))}</title>'
                      f'<rect x="{x}" y="{y}" width="{ETIKETT_B_MM}" height="{ETIKETT_H_MM}" fill="none" '
-                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, x, y)}</g>')
+                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, kurz, x, y)}</g>')
     return svg(b, h, "\n".join(teile))
 
 
@@ -156,8 +186,11 @@ def main():
         for bmk, e in sorted(a["elemente"].items(), key=lambda kv: (kv[1].get("blatt") or 0, kv[0])):
             c = daten.code(bmk)
             inhalt = f"{basis}/G/{c}"
-            eintraege.append((inhalt, bmk, e.get("bezeichnung")))
-            (aus / "einzeln" / f"{c}.svg").write_text(etikett(inhalt, bmk), encoding="utf-8")
+            kurz = e.get("etikett")
+            if kurz and not umbrechen(kurz)[2]:
+                print(f"WARNUNG {bmk}: Kurztext „{kurz}“ passt nicht auf 2 Zeilen, bitte kürzen")
+            eintraege.append((inhalt, bmk, e.get("bezeichnung"), kurz))
+            (aus / "einzeln" / f"{c}.svg").write_text(etikett(inhalt, bmk, kurz), encoding="utf-8")
             png(inhalt, aus / "einzeln" / f"{c}.png")
     (aus / "etiketten.svg").write_text(bogen(eintraege), encoding="utf-8")
     print(f"{len(eintraege)} Geräte-Codes + Schild -> {aus}")

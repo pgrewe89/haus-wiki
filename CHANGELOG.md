@@ -4,6 +4,8 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## WLAN „Haus-Doku“ (29.11.2026)
 
+- Geräte-Etiketten mit Kurztext: neues Feld `etikett` je Element (max. 2 kurze Zeilen), erscheint unter BMK und QR-Code. Etikett jetzt 17,5 × 27 mm.
+
 - Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
 - `deploy/haus-doku-wlan.sh`: richtet am Pi das WLAN „Haus-Doku“ ein. Besucher erreichen das Wiki und das Internet, aber nichts im Heimnetz und keine anderen Dienste auf dem Pi.
 
