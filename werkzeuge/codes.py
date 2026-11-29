@@ -15,6 +15,7 @@ Die Kurzlinks erzeugt build.py; sie bleiben stabil, auch wenn sich Seiten im Wik
 """
 import html
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -86,7 +87,7 @@ def schild(adresse, wlan):
     teile.append(text(49, 48, "WLAN „Haus-Doku“", 3.6, "normal", "start"))
     teile.append(text(49, 54, "Code mit der Handy-", 3.2, "normal", "start"))
     teile.append(text(49, 58.5, "Kamera scannen.", 3.2, "normal", "start"))
-    teile.append(text(49, 64, "Im Hausnetz nicht nötig.", 3.2, "normal", "start"))
+    teile.append(text(49, 64, "Mit Internetzugang.", 3.2, "normal", "start"))
     # 2. Doku
     teile.append(text(10, 86, "2. Doku öffnen", 4.6, "bold", "start"))
     teile.append(qr_pfad(qr(adresse.upper() + "/"), 10, 89, 34))
@@ -141,7 +142,9 @@ def main():
         sys.exit("wiki.yaml: 'adresse' fehlt")
     # Großgeschrieben passt die Adresse in den Alphanumerik-Modus: kleinerer Code, gleiche Wirkung.
     basis = adresse.upper()
-    wlan = d["wiki"].get("wlan_qr")  # wird gesetzt, sobald das WLAN eingerichtet ist (nicht im Repo)
+    # WLAN-Code: Passwort nie ins Repo. Aufruf z. B. HAUS_DOKU_WLAN='passwort' python3 werkzeuge/codes.py
+    pw = os.environ.get("HAUS_DOKU_WLAN")
+    wlan = f"WIFI:T:WPA;S:Haus-Doku;P:{pw};;" if pw else None
 
     (aus / "einzeln").mkdir(parents=True, exist_ok=True)
     (aus / "schild.svg").write_text(schild(adresse, wlan), encoding="utf-8")
