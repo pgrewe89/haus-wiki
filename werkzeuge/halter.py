@@ -4,15 +4,18 @@ Aufruf:  python3 werkzeuge/halter.py [ausgabeordner]      (Standard: codes-ausga
 Benötigt zusätzlich: manifold3d, trimesh (pip install manifold3d trimesh). Nur zum Erzeugen,
 nicht für das Wiki und nicht auf dem Pi.
 
-Zwei Bauformen mit gleichem Einschub-Profil (Papierstreifen 14 mm hoch, von der Seite einschieben):
-  geraete-<reihe>.stl   Halter über einer Hutschienen-Reihe, so lang wie die Reihe (TE aus
-                        der Schaltschrankansicht, wie werkzeuge/streifen.py). Rückseite flach,
-                        wird mit doppelseitigem Klebeband aufgeklebt.
-  kabel.stl             Kabelhalter für ein Kabel-Schildchen (38 x 14 mm). Auf der Rückseite zwei
-                        Querrillen für Kabelbinder bis 4,8 mm Breite.
-
-Druck: flach auf der Rückseite liegend, ohne Stützmaterial, 0,2 mm Schichthöhe, PETG oder PLA.
-Überhänge: nur die Lippen (1,2 mm) und die Rillendecken als kurze Brücken (5 mm).
+Zwei Bauformen für Papierstreifen 14 mm hoch:
+  geraete-<reihe>.stl   Halter über einer Hutschienen-Reihe; der Streifen (TE-Raster aus der
+                        Schaltschrankansicht, wie werkzeuge/streifen.py) wird VON OBEN eingeschoben.
+                        Je Ende 1,5 mm Wand, der Halter ist also 3,5 mm länger als der Streifen.
+                        Rückseite flach, mit doppelseitigem Klebeband aufkleben.
+                        Druck STEHEND (liegt in der STL schon so): Unterkante aufs Bett, Schlitz
+                        oben offen. Keine Überhänge; Brim 3-5 mm empfohlen (schmale Standfläche).
+  kabel.stl             Kabelhalter für ein Kabel-Schildchen (38 x 14 mm), Einschub von der Seite.
+                        Auf der Rückseite zwei Querrillen für Kabelbinder bis 4,8 mm Breite.
+                        Druck flach auf der Rückseite, ohne Stützmaterial (Lippen 1,2 mm, Rillen
+                        als 5-mm-Brücken).
+0,2 mm Schichthöhe, PETG oder PLA.
 """
 import sys
 from pathlib import Path
@@ -66,6 +69,26 @@ def leiste(laenge, boden):
     return block - einschub
 
 
+# Geräte-Halter (stehend, Einschub von oben)
+G_ENDE = 1.5        # Wand an beiden Enden
+G_LUFT = 0.5        # Luft für den Streifen in der Länge
+G_UNTEN = 1.2       # Boden unter dem Streifen
+G_HINTEN = 1.2      # Rückwand (Klebefläche)
+G_VORNE = 1.0       # Lippen vorne
+
+
+def geraetehalter(streifen_laenge):
+    """x = Länge, y = Tiefe (0 = Rückseite), z = Höhe (0 = Unterkante, liegt auf dem Druckbett)."""
+    laenge = streifen_laenge + G_LUFT + 2 * G_ENDE
+    tiefe = G_HINTEN + SCHLITZ + G_VORNE
+    hoehe = G_UNTEN + STREIFEN_H + 0.3
+    block = m3d.Manifold.cube([laenge, tiefe, hoehe])
+    schlitz = m3d.Manifold.cube([laenge - 2 * G_ENDE, SCHLITZ, hoehe]).translate([G_ENDE, G_HINTEN, G_UNTEN])
+    fenster = m3d.Manifold.cube([laenge - 2 * (G_ENDE + LIPPE), G_VORNE + 1, hoehe]).translate(
+        [G_ENDE + LIPPE, G_HINTEN + SCHLITZ - 0.01, G_UNTEN + LIPPE])
+    return block - schlitz - fenster, (laenge, tiefe, hoehe)
+
+
 def kabelhalter():
     k = leiste(KABEL_LAENGE, KABEL_BODEN)
     for x in (BINDER_ABSTAND, KABEL_LAENGE - BINDER_ABSTAND):
@@ -90,8 +113,9 @@ def main():
         for reihe in streifen.reihen(a):
             laenge = max(x + b for _, x, b in reihe) / streifen.EINHEIT_JE_TE * streifen.TE_MM
             name = f"geraete-{reihe[0][0].lstrip('-')}-bis-{reihe[-1][0].lstrip('-')}.stl"
-            t = speichern(leiste(laenge, BODEN), aus / name)
-            print(f"{name}: {laenge:.1f} x {BREITE:.1f} x {t.bounds[1][2]:.1f} mm")
+            koerper, (l, t_, h) = geraetehalter(laenge)
+            speichern(koerper, aus / name)
+            print(f"{name}: Streifen {laenge:.1f} mm, Halter {l:.1f} x {t_:.1f} x {h:.1f} mm (L x T x H)")
     t = speichern(kabelhalter(), aus / "kabel.stl")
     print(f"kabel.stl: {KABEL_LAENGE:.1f} x {BREITE:.1f} x {t.bounds[1][2]:.1f} mm")
 
