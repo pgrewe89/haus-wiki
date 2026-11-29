@@ -75,6 +75,17 @@ Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die
 `python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen). Ein neues Element bekommt
 automatisch einen Kurzlink; aufgeklebte Codes bleiben gültig, solange `adresse` gleich bleibt.
 
+**WLAN „Haus-Doku“:** Der Pi hängt per Kabel im Heimnetz und macht mit seinem WLAN-Chip ein eigenes
+kleines WLAN auf. Darüber erreicht man nur das Wiki (Port 8080), nicht das Heimnetz und nicht das Internet.
+Einrichten bzw. entfernen (einmalig, braucht sudo):
+
+```
+sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh 'WLAN-PASSWORT'
+sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh --entfernen
+```
+
+Das Passwort steht nicht im Repo; es steckt nur im WLAN-Code auf dem Schild.
+
 ## Bauen
 
 ```

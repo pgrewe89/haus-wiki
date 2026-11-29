@@ -6,6 +6,12 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 - Prüfliste: vier neue Punkte zum Umbau vor dem Westnetz-Termin am 03.12.2026 (eingetragener Fachbetrieb, Typen der Vaillant-Wärmepumpe, §14a-Anbindung per EEBus/Relais, Dokumentation von RfZ und APZ nach dem Einbau).
 - Noch keine Änderung am Schaltplan: RfZ, APZ und die Steuerleitung werden eingezeichnet, sobald sie verbaut sind.
+- 230-V-Versorgung RfZ/APZ: Ölflex hinter der 6,3-A-Feinsicherung im DEHN -1F2 (Entscheidung Pascal, 29.11.2026).
+
+## WLAN „Haus-Doku“ (29.11.2026)
+
+- Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
+- `deploy/haus-doku-wlan.sh`: richtet am Pi das WLAN „Haus-Doku“ ein. Besucher erreichen nur das Wiki, kein Heimnetz, kein Internet, keine anderen Dienste auf dem Pi.
 
 ## QR-Codes für den Schaltschrank (28.11.2026)
 
