@@ -128,6 +128,16 @@ def reihen(anlage):
     return aus
 
 
+def pruefmass(x, y):
+    """100-mm-Linie mit cm-Strichen: nach dem Druck nachmessen, ob wirklich in 100 % gedruckt wurde."""
+    teile = [f'<line x1="{x}" y1="{y}" x2="{x + 100}" y2="{y}" stroke="#000" stroke-width="0.3"/>']
+    for i in range(11):
+        lang = 3 if i in (0, 5, 10) else 1.5
+        teile.append(f'<line x1="{x + i * 10}" y1="{y - lang}" x2="{x + i * 10}" y2="{y}" stroke="#000" stroke-width="0.3"/>')
+    teile.append(text(x + 103, y + 1, "Prüfmaß: muss genau 100 mm sein, sonst nicht in 100 % gedruckt", 2.6, "normal", "start"))
+    return "".join(teile)
+
+
 def streifen_svg(anlage, reihen_liste):
     b_seite, h_seite, rand = 297, 210, 12
     teile = [text(rand, 9, f"Beschriftungsstreifen {anlage['cfg'].get('name', '')} · 1 TE = {TE_MM} mm · "
@@ -167,6 +177,7 @@ def streifen_svg(anlage, reihen_liste):
                 warnungen.append(f"{bmk}: Breite laut Plan {te:g} TE, bitte nachmessen")
             teile.append("</g>")
         y += HOEHE_MM + 6
+    teile.append(pruefmass(rand, min(y + 2, h_seite - 5)))
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b_seite}mm" height="{h_seite}mm" '
            f'viewBox="0 0 {b_seite} {h_seite}">\n<rect width="100%" height="100%" fill="#fff"/>\n'
            + "\n".join(teile) + "\n</svg>\n")
@@ -194,6 +205,7 @@ def kabel_svg(anlage):
         teile.append(text(x + KABEL_B_MM / 2, oben + 3.0, bmk, 3.6, "bold"))
         for j, z in enumerate(zeilen):
             teile.append(text(x + KABEL_B_MM / 2, oben + 3.6 + (j + 1) * (groesse + 0.7), z, groesse))
+    teile.append(pruefmass(rand, rand + (len(kabel) // spalten + 1) * HOEHE_MM + 8))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b_seite}mm" height="{h_seite}mm" '
             f'viewBox="0 0 {b_seite} {h_seite}">\n<rect width="100%" height="100%" fill="#fff"/>\n'
             + "\n".join(teile) + "\n</svg>\n"), len(kabel)
