@@ -4,8 +4,8 @@ Aufruf:  python3 werkzeuge/streifen.py [ausgabeordner]      (Standard: codes-aus
 Benötigt nur das, was das Wiki ohnehin braucht (PyYAML). Ergebnis: streifen.svg (A4 quer).
 
 Woher die Maße kommen: aus dem Schaltschrank-Ansichtsblatt der .qet (bei der Verteilung Blatt 5).
-Dort ist jedes Gerät ein Rechteck; 10 Einheiten Breite = 1 TE. Geräte mit gleicher Höhe
-in derselben Spalte bilden eine Hutschienen-Reihe; jede Reihe wird ein Streifen.
+Dort ist jedes Gerät ein Rechteck; 10 Einheiten Breite = 1 TE. Jede Hutschiene wird ein Streifen
+über die volle Schienenbreite, auch leere Schienen (für spätere Nachrüstung); freie Plätze bleiben leer.
 Je Feld: BMK und der Kurztext aus dem Feld "etikett" der Element-YAML.
 Breiten, die keine ganzen TE sind, meldet das Skript als Hinweis (nachmessen).
 """
@@ -54,18 +54,40 @@ def umbrechen(kurz, max_breite, start=2.6, minimum=1.8, max_zeilen=2):
 
 
 def reihen(anlage):
-    """Liste von Reihen; jede Reihe: Liste von (bmk, x_einheiten, breite_einheiten), links nach rechts."""
+    """Alle Hutschienen-Reihen der Schaltschrankansicht, auch leere (für spätere Nachrüstung).
+
+    Jede Reihe: {"name": Text, "laenge": Breite der Hutschiene in Einheiten,
+                 "geraete": [(bmk, x_einheiten ab Schienenanfang, breite_einheiten), ...]}.
+    Hutschienen sind im Plan flache Rechtecke (ca. 20 hoch, 100-130 breit) innerhalb eines
+    Schrankfelds. Geräte, die auf keiner gezeichneten Schiene sitzen, bilden eine eigene Reihe
+    mit der Schienenbreite ihres Feldes.
+    """
     ansicht = [b["nr"] for b in anlage["cfg"].get("blaetter", []) if b.get("ansicht")]
     blatt = next((b for b in anlage["plan"] if b["nr"] in ansicht), None)
     if not blatt:
         return []
+    alle = blatt["rechtecke"]
+    felder = sorted([r for r in alle if r[2] >= 100 and r[3] >= 150 and r[1] <= min(f[1] for f in alle if f[3] >= 150)],
+                    key=lambda r: r[0])
+
+    def feld(x, y=None):
+        for i, f in enumerate(felder):
+            if f[0] <= x < f[0] + f[2] and (y is None or f[1] <= y < f[1] + f[3]):
+                return i
+        return -1
+
+    schienen = sorted([r for r in alle if 100 <= r[2] <= 130 and 15 <= r[3] <= 25 and feld(r[0], r[1]) >= 0],
+                      key=lambda r: (feld(r[0]), r[1]))
     # Geräte: Rechtecke mit Gerätehöhe; die BMK-Beschriftung steht oben im Rechteck oder knapp
     # darüber und beginnt ein paar Einheiten links bis rechts von dessen linker Kante.
-    rechtecke = [r for r in blatt["rechtecke"] if r[3] >= 40 and r[2] <= 60]
+    rechtecke = [r for r in alle if r[3] >= 40 and r[2] <= 60]
     geraete = []
+    bmk_texte = set()
     for t in blatt["texte"]:
         bmk = qet.bmk_normal(t["zeilen"][0])
         e = anlage["elemente"].get(bmk) if bmk else None
+        if e:
+            bmk_texte.add(id(t))
         if not e or e.get("art") in OHNE_STREIFEN:
             continue
         passend = [r for r in rechtecke if r[1] - 20 <= t["y"] <= r[1] + 5 and r[0] - 6 <= t["x"] < r[0] + r[2]]
@@ -73,24 +95,36 @@ def reihen(anlage):
             continue
         x, y, b, h = min(passend, key=lambda r: (abs(r[0] - t["x"]), abs(r[1] - t["y"])))
         geraete.append((bmk, x, y, b, h))
-    # Spalten = große Rechtecke (Schrankfelder), in denen die Geräte liegen
-    felder = sorted([r for r in blatt["rechtecke"] if r[2] >= 100 and r[3] >= 150], key=lambda r: r[0])
 
-    def feld(x):
-        for i, f in enumerate(felder):
-            if f[0] <= x < f[0] + f[2]:
-                return i
-        return -1
-
-    gruppen = {}
+    reihen_ = {}   # (feld, y) -> [x0, laenge, geraete]
+    for s in schienen:
+        reihen_[(feld(s[0]), s[1])] = [s[0], s[2], []]
+    gezeichnet = set(reihen_)
     for bmk, x, y, b, h in geraete:
-        schluessel = next((k for k in gruppen if k[0] == feld(x) and abs(k[1] - y) <= 10), (feld(x), y))
-        gruppen.setdefault(schluessel, []).append((bmk, x, b))
+        f = feld(x)
+        schiene = next((k for k in reihen_ if k[0] == f and y <= k[1] + 10 <= y + h and
+                        reihen_[k][0] <= x < reihen_[k][0] + reihen_[k][1]), None)
+        if schiene is None:   # nicht auf einer gezeichneten Schiene: eigene Reihe im Feld
+            schiene = next((k for k in reihen_ if k[0] == f and abs(k[1] - y) <= 10 and k not in gezeichnet), None)
+            if schiene is None:
+                im_feld = [s for s in schienen if feld(s[0]) == f]
+                x0 = min((s[0] for s in im_feld), default=x)
+                laenge = max((s[2] for s in im_feld), default=b)
+                schiene = (f, y)
+                reihen_[schiene] = [x0, laenge, []]
+        reihen_[schiene][2].append((bmk, x, b))
+
     aus = []
-    for _, liste in sorted(gruppen.items()):
+    nummer = {}
+    for (f, y), (x0, laenge, liste) in sorted(reihen_.items()):
+        nummer[f] = nummer.get(f, 0) + 1
+        # Beschriftung der Reihe aus dem Plan (z. B. "Photovoltaik" rechts neben dem Feld)
+        f_ende = felder[f][0] + felder[f][2]
+        titel = [t["zeilen"][0] for t in blatt["texte"] if id(t) not in bmk_texte and abs(t["y"] - (y + 10)) <= 20
+                 and (x0 <= t["x"] < x0 + laenge or (f_ende <= t["x"] <= f_ende + 60 and feld(t["x"]) < 0))]
+        name = " · ".join([f"Feld {f + 1}", f"Reihe {nummer[f]}"] + titel)
         liste.sort(key=lambda g: g[1])
-        start = liste[0][1]
-        aus.append([(bmk, x - start, b) for bmk, x, b in liste])
+        aus.append({"name": name, "laenge": laenge, "geraete": [(bmk, x - x0, b) for bmk, x, b in liste]})
     return aus
 
 
@@ -100,10 +134,12 @@ def streifen_svg(anlage, reihen_liste):
                            "in 100 % drucken, an den grauen Linien schneiden", 3.2, "bold", "start")]
     y = rand + 4
     warnungen = []
-    for reihe in reihen_liste:
-        laenge = max(x + b for _, x, b in reihe) / EINHEIT_JE_TE * TE_MM
+    for r in reihen_liste:
+        reihe = r["geraete"]
+        laenge = r["laenge"] / EINHEIT_JE_TE * TE_MM
         if rand + laenge > b_seite - rand:
-            warnungen.append(f"Reihe ab {reihe[0][0]} ist länger als die Seite")
+            warnungen.append(f"{r['name']} ist länger als die Seite")
+        teile.append(text(rand + laenge + 3, y + HOEHE_MM / 2 + 1.1, r["name"], 2.6, "normal", "start", "#888"))
         teile.append(f'<rect x="{rand}" y="{y}" width="{laenge:.2f}" height="{HOEHE_MM}" fill="none" '
                      f'stroke="#888" stroke-width="0.25"/>')
         for bmk, x, b in reihe:
@@ -113,7 +149,8 @@ def streifen_svg(anlage, reihen_liste):
             e = anlage["elemente"][bmk]
             ganz = abs(te - round(te)) < 0.01
             teile.append(f'<g><title>{html.escape(bmk + " " + (e.get("bezeichnung") or ""))} · {te:g} TE</title>'
-                         f'<line x1="{fx:.2f}" y1="{y}" x2="{fx:.2f}" y2="{y + HOEHE_MM}" stroke="#888" stroke-width="0.25"/>')
+                         f'<line x1="{fx:.2f}" y1="{y}" x2="{fx:.2f}" y2="{y + HOEHE_MM}" stroke="#888" stroke-width="0.25"/>'
+                         f'<line x1="{fx + fb:.2f}" y1="{y}" x2="{fx + fb:.2f}" y2="{y + HOEHE_MM}" stroke="#888" stroke-width="0.25"/>')
             kurz = e.get("etikett") or ""
             zeilen, groesse = [], 0
             if kurz:
@@ -173,7 +210,8 @@ def main():
         svg, warnungen = streifen_svg(a, rl)
         (aus / f"streifen-{aid}.svg").write_text(svg, encoding="utf-8")
         for r in rl:
-            print(" | ".join(f"{bmk} {b / EINHEIT_JE_TE:g}TE" for bmk, _, b in r))
+            print(f"{r['name']}: {r['laenge'] / EINHEIT_JE_TE:g} TE |",
+                  " | ".join(f"{bmk} {b / EINHEIT_JE_TE:g}TE" for bmk, _, b in r["geraete"]) or "leer")
         ksvg, n = kabel_svg(a)
         if n:
             (aus / f"kabel-{aid}.svg").write_text(ksvg, encoding="utf-8")

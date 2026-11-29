@@ -5,8 +5,9 @@ Benötigt zusätzlich: manifold3d, trimesh (pip install manifold3d trimesh). Nur
 nicht für das Wiki und nicht auf dem Pi.
 
 Zwei Bauformen für Papierstreifen 14 mm hoch:
-  geraete-<reihe>.stl   Halter über einer Hutschienen-Reihe; der Streifen (TE-Raster aus der
-                        Schaltschrankansicht, wie werkzeuge/streifen.py) wird VON OBEN eingeschoben.
+  geraete-<n>TE.stl     Halter über einer Hutschiene, volle Schienenbreite (auch leere Schienen, für
+                        Nachrüstung); je Breite eine Datei, so oft drucken wie angegeben. Der Streifen
+                        (werkzeuge/streifen.py) wird VON OBEN eingeschoben.
                         Je Ende 1,5 mm Wand, der Halter ist also 3,5 mm länger als der Streifen.
                         Rückseite flach, mit doppelseitigem Klebeband aufkleben.
                         Druck STEHEND (liegt in der STL schon so): Unterkante aufs Bett, Schlitz
@@ -109,13 +110,20 @@ def main():
     aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe" / "halter"
     aus.mkdir(parents=True, exist_ok=True)
     d = daten.lade(WURZEL)
-    for aid, a in d["anlagen"].items():
-        for reihe in streifen.reihen(a):
-            laenge = max(x + b for _, x, b in reihe) / streifen.EINHEIT_JE_TE * streifen.TE_MM
-            name = f"geraete-{reihe[0][0].lstrip('-')}-bis-{reihe[-1][0].lstrip('-')}.stl"
-            koerper, (l, t_, h) = geraetehalter(laenge)
-            speichern(koerper, aus / name)
-            print(f"{name}: Streifen {laenge:.1f} mm, Halter {l:.1f} x {t_:.1f} x {h:.1f} mm (L x T x H)")
+    for alt in aus.glob("geraete-*.stl"):
+        alt.unlink()
+    # Ein Halter je Hutschiene über die volle Breite; gleiche Breiten -> eine Datei, mehrfach drucken.
+    anzahl = {}
+    for a in d["anlagen"].values():
+        for r in streifen.reihen(a):
+            te = r["laenge"] / streifen.EINHEIT_JE_TE
+            anzahl.setdefault(te, []).append(r["name"])
+    for te, namen in sorted(anzahl.items()):
+        laenge = te * streifen.TE_MM
+        name = f"geraete-{te:g}TE.stl"
+        koerper, (l, t_, h) = geraetehalter(laenge)
+        speichern(koerper, aus / name)
+        print(f"{name}: {len(namen)}x drucken, Streifen {laenge:.1f} mm, Halter {l:.1f} x {t_:.1f} x {h:.1f} mm (L x T x H)")
     t = speichern(kabelhalter(), aus / "kabel.stl")
     print(f"kabel.stl: {KABEL_LAENGE:.1f} x {BREITE:.1f} x {t.bounds[1][2]:.1f} mm")
 

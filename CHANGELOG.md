@@ -4,9 +4,9 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## WLAN „Haus-Doku“ (29.11.2026)
 
-- Beschriftungsstreifen zum Aufkleben über die Geräte: `werkzeuge/streifen.py` liest Reihen und Gerätebreiten (TE) aus der Schaltschrankansicht (Blatt 5); je Feld BMK + Kurztext aus dem neuen Feld `etikett`.
+- Beschriftungsstreifen zum Aufkleben über die Geräte: `werkzeuge/streifen.py` liest alle Hutschienen (auch leere, für Nachrüstung) und Gerätebreiten (TE) aus der Schaltschrankansicht (Blatt 5); je Feld BMK + Kurztext aus dem neuen Feld `etikett`.
 - Kabel-Schildchen (38 × 14 mm) für alle Kabel, ebenfalls aus `streifen.py`.
-- 3D-Druck-Halter `werkzeuge/halter.py` (STL): Halter je Hutschienen-Reihe zum Aufkleben (Streifen von oben einschieben, stehend gedruckt), Kabelhalter mit Rillen für Kabelbinder.
+- 3D-Druck-Halter `werkzeuge/halter.py` (STL): Halter je Hutschiene über die volle Schienenbreite (12 TE, eine STL für alle Reihen) zum Aufkleben (Streifen von oben einschieben, stehend gedruckt), Kabelhalter mit Rillen für Kabelbinder.
 - Kleine QR-Codes je Gerät nicht mehr im Standard (nur noch mit `codes.py --geraete-codes`); das Schild verweist stattdessen auf die Kennzeichen.
 
 - Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
