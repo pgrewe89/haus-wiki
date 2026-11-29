@@ -136,6 +136,32 @@ def streifen_svg(anlage, reihen_liste):
     return svg, warnungen
 
 
+KABEL_B_MM = 38           # passt in den Kabelhalter (werkzeuge/halter.py, 40 mm lang)
+
+
+def kabel_svg(anlage):
+    """A4-Bogen mit Kabel-Schildchen (38 x 14 mm): BMK + Kurztext."""
+    b_seite, h_seite, rand = 210, 297, 15
+    kabel = sorted((bmk, e) for bmk, e in anlage["elemente"].items() if e.get("art") == "kabel")
+    spalten = int((b_seite - 2 * rand) // KABEL_B_MM)
+    teile = [text(rand, 10, f"Kabel-Schildchen {anlage['cfg'].get('name', '')} · {KABEL_B_MM} × {HOEHE_MM} mm · "
+                           "in 100 % drucken", 3.2, "bold", "start")]
+    for i, (bmk, e) in enumerate(kabel):
+        x = rand + (i % spalten) * KABEL_B_MM
+        y = rand + (i // spalten) * HOEHE_MM
+        teile.append(f'<rect x="{x}" y="{y}" width="{KABEL_B_MM}" height="{HOEHE_MM}" fill="none" '
+                     f'stroke="#888" stroke-width="0.25"/>')
+        zeilen, groesse, _ = umbrechen(e.get("etikett") or "", KABEL_B_MM - 1.4, start=2.8)
+        gesamt = 3.6 + len(zeilen) * (groesse + 0.7)
+        oben = y + (HOEHE_MM - gesamt) / 2
+        teile.append(text(x + KABEL_B_MM / 2, oben + 3.0, bmk, 3.6, "bold"))
+        for j, z in enumerate(zeilen):
+            teile.append(text(x + KABEL_B_MM / 2, oben + 3.6 + (j + 1) * (groesse + 0.7), z, groesse))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b_seite}mm" height="{h_seite}mm" '
+            f'viewBox="0 0 {b_seite} {h_seite}">\n<rect width="100%" height="100%" fill="#fff"/>\n'
+            + "\n".join(teile) + "\n</svg>\n"), len(kabel)
+
+
 def main():
     aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe"
     aus.mkdir(parents=True, exist_ok=True)
@@ -148,6 +174,10 @@ def main():
         (aus / f"streifen-{aid}.svg").write_text(svg, encoding="utf-8")
         for r in rl:
             print(" | ".join(f"{bmk} {b / EINHEIT_JE_TE:g}TE" for bmk, _, b in r))
+        ksvg, n = kabel_svg(a)
+        if n:
+            (aus / f"kabel-{aid}.svg").write_text(ksvg, encoding="utf-8")
+            print(f"{n} Kabel-Schildchen -> {aus / f'kabel-{aid}.svg'}")
         for w in warnungen:
             print("HINWEIS", w)
         print(f"-> {aus / f'streifen-{aid}.svg'}")

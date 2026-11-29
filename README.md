@@ -71,7 +71,9 @@ Die Doku ist rein digital; am Schrank hängen nur Codes, die hinführen:
 
 - **Hinweisschild** an der Tür: QR-Code fürs WLAN „Haus-Doku“ (für Fremdfirmen) und QR-Code zur Startseite.
 - **Beschriftungsstreifen** über den Geräten: BMK + Kurztext (`etikett` in der Element-YAML), je Feld so breit wie das
-  Gerät (TE aus der Schaltschrankansicht). Erzeugt mit `python3 werkzeuge/streifen.py`.
+  Gerät (TE aus der Schaltschrankansicht). Erzeugt mit `python3 werkzeuge/streifen.py`, dazu Kabel-Schildchen.
+- **3D-gedruckte Halter** zum Einschieben der Streifen: `python3 werkzeuge/halter.py` erzeugt STL-Dateien
+  (je Reihe ein Halter zum Aufkleben, dazu ein Kabelhalter für Kabelbinder). Braucht zusätzlich `manifold3d` und `trimesh`.
 - Kurzlinks `/G/<BMK>/` gibt es weiterhin (z. B. für spätere Geräte-Codes, `codes.py --geraete-codes`).
 
 Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die Codes selbst
