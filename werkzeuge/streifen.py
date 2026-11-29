@@ -2,6 +2,8 @@
 
 Aufruf:  python3 werkzeuge/streifen.py [ausgabeordner]      (Standard: codes-ausgabe/)
 Benötigt nur das, was das Wiki ohnehin braucht (PyYAML). Ergebnis: streifen.svg (A4 quer).
+Druckt der Drucker trotz 100 % zu klein (Prüfmaß unten auf dem Bogen nachmessen), mit
+--massstab=<100 / gemessene mm> ausgleichen, z. B. 97 mm gemessen -> --massstab=1.031.
 
 Woher die Maße kommen: aus dem Schaltschrank-Ansichtsblatt der .qet (bei der Verteilung Blatt 5).
 Dort ist jedes Gerät ein Rechteck; 10 Einheiten Breite = 1 TE. Jede Hutschiene wird ein Streifen
@@ -134,8 +136,18 @@ def pruefmass(x, y):
     for i in range(11):
         lang = 3 if i in (0, 5, 10) else 1.5
         teile.append(f'<line x1="{x + i * 10}" y1="{y - lang}" x2="{x + i * 10}" y2="{y}" stroke="#000" stroke-width="0.3"/>')
-    teile.append(text(x + 103, y + 1, "Prüfmaß: muss genau 100 mm sein, sonst nicht in 100 % gedruckt", 2.6, "normal", "start"))
+    teile.append(text(x, y + 4, "Prüfmaß: muss genau 100 mm sein, sonst mit --massstab ausgleichen", 2.6, "normal", "start"))
     return "".join(teile)
+
+
+MASSSTAB = 1.0   # Druckkorrektur, z. B. 1.031 wenn der Drucker trotz 100 % nur 97 % druckt (--massstab=1.031)
+
+
+def seite(b, h, teile):
+    """SVG-Seite in mm; der Inhalt wird mit MASSSTAB vergrößert, die Seite bleibt A4."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b}mm" height="{h}mm" viewBox="0 0 {b} {h}">\n'
+            f'<rect width="100%" height="100%" fill="#fff"/>\n<g transform="scale({MASSSTAB})">\n'
+            + "\n".join(teile) + "\n</g>\n</svg>\n")
 
 
 def streifen_svg(anlage, reihen_liste):
@@ -178,10 +190,7 @@ def streifen_svg(anlage, reihen_liste):
             teile.append("</g>")
         y += HOEHE_MM + 6
     teile.append(pruefmass(rand, min(y + 2, h_seite - 5)))
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b_seite}mm" height="{h_seite}mm" '
-           f'viewBox="0 0 {b_seite} {h_seite}">\n<rect width="100%" height="100%" fill="#fff"/>\n'
-           + "\n".join(teile) + "\n</svg>\n")
-    return svg, warnungen
+    return seite(b_seite, h_seite, teile), warnungen
 
 
 KABEL_B_MM = 38           # passt in den Kabelhalter (werkzeuge/halter.py, 40 mm lang)
@@ -206,13 +215,16 @@ def kabel_svg(anlage):
         for j, z in enumerate(zeilen):
             teile.append(text(x + KABEL_B_MM / 2, oben + 3.6 + (j + 1) * (groesse + 0.7), z, groesse))
     teile.append(pruefmass(rand, rand + (len(kabel) // spalten + 1) * HOEHE_MM + 8))
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{b_seite}mm" height="{h_seite}mm" '
-            f'viewBox="0 0 {b_seite} {h_seite}">\n<rect width="100%" height="100%" fill="#fff"/>\n'
-            + "\n".join(teile) + "\n</svg>\n"), len(kabel)
+    return seite(b_seite, h_seite, teile), len(kabel)
 
 
 def main():
-    aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe"
+    global MASSSTAB
+    argumente = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for a in sys.argv[1:]:
+        if a.startswith("--massstab="):
+            MASSSTAB = float(a.split("=", 1)[1])
+    aus = Path(argumente[0]) if argumente else WURZEL / "codes-ausgabe"
     aus.mkdir(parents=True, exist_ok=True)
     d = daten.lade(WURZEL)
     for aid, a in d["anlagen"].items():
