@@ -2,6 +2,11 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## WLAN „Haus-Doku“ (29.11.2026)
+
+- Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
+- `deploy/haus-doku-wlan.sh`: richtet am Pi das WLAN „Haus-Doku“ ein. Besucher erreichen nur das Wiki, kein Heimnetz, kein Internet, keine anderen Dienste auf dem Pi.
+
 ## QR-Codes für den Schaltschrank (28.11.2026)
 
 - Kurzlinks je Element: `/G/<BMK>/` (z. B. http://192.168.188.90:8080/G/4F3/) leitet auf die Geräteseite weiter. Die Codes am Schrank zeigen nur auf diese Kurzlinks und bleiben gültig, auch wenn sich Seiten im Wiki ändern.
