@@ -72,7 +72,7 @@ Die Doku ist rein digital; am Schrank hängen nur Codes, die hinführen:
 - **Geräte-Codes** auf den BMK-Schildern: führen über den Kurzlink `/G/<BMK>/` direkt zur Geräteseite.
 
 Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die Codes selbst
-`python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen). Ein neues Element bekommt
+`python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen; WLAN-Code fürs Schild mit `HAUS_DOKU_WLAN='passwort'` davor). Ein neues Element bekommt
 automatisch einen Kurzlink; aufgeklebte Codes bleiben gültig, solange `adresse` gleich bleibt.
 
 **WLAN „Haus-Doku“:** Der Pi hängt per Kabel im Heimnetz und macht mit seinem WLAN-Chip ein eigenes
