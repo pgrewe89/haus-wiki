@@ -87,8 +87,7 @@ def schild(adresse, wlan):
     teile.append(text(49, 48, "WLAN „Haus-Doku“", 3.6, "normal", "start"))
     teile.append(text(49, 54, "Code mit der Handy-", 3.2, "normal", "start"))
     teile.append(text(49, 58.5, "Kamera scannen.", 3.2, "normal", "start"))
-    teile.append(text(49, 64, "Meldung „kein Internet“:", 3.2, "normal", "start"))
-    teile.append(text(49, 68.5, "verbunden bleiben.", 3.2, "normal", "start"))
+    teile.append(text(49, 64, "Mit Internetzugang.", 3.2, "normal", "start"))
     # 2. Doku
     teile.append(text(10, 86, "2. Doku öffnen", 4.6, "bold", "start"))
     teile.append(qr_pfad(qr(adresse.upper() + "/"), 10, 89, 34))

@@ -76,7 +76,7 @@ Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die
 automatisch einen Kurzlink; aufgeklebte Codes bleiben gültig, solange `adresse` gleich bleibt.
 
 **WLAN „Haus-Doku“:** Der Pi hängt per Kabel im Heimnetz und macht mit seinem WLAN-Chip ein eigenes
-kleines WLAN auf. Darüber erreicht man nur das Wiki (Port 8080), nicht das Heimnetz und nicht das Internet.
+kleines WLAN auf. Darüber erreicht man das Wiki und das Internet, aber nichts im Heimnetz.
 Einrichten bzw. entfernen (einmalig, braucht sudo):
 
 ```
