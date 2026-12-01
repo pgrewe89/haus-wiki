@@ -14,6 +14,7 @@ werte:
   up: { wert: "≤ 1,5 kV", status: geprueft }
   max_vorsicherung: { wert: "160 A", status: geprueft, notiz: "Aufdruck Sicherungssymbol 160 A" }
   sicherung_apz_rfz: { wert: "6,3 A, Betriebsklasse F, ISCCR 25 kA, Un 230 V", status: geprueft, notiz: "integriert, Ersatzsicherung unter der Abdeckung" }
+  abgaenge_apz_rfz: { wert: "2 Steckklemmen, je N – (frei) – L, Un 230 V, beide hinter der 6,3-A-Sicherung; kein PE", status: geprueft, notiz: "Aufdruck und Schaltbild auf dem Gerät (Fotos 28.11.2026), Hinweis Pascal 01.12.2026" }
   einbau: { wert: "noch nicht eingebaut; Einbau kurz vor dem Termin mit Westnetz", status: geprueft, notiz: "Pascal, 28.11.2026" }
 
 typ: dehn-909396
