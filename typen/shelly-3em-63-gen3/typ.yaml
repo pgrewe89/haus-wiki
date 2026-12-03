@@ -1,0 +1,12 @@
+id: shelly-3em-63-gen3
+hersteller: Shelly
+modell: "3EM-63 Gen3"
+art: energiezaehler
+status: geprueft
+quelle: "Home Assistant (Shelly-Integration), Gerät -2P1; Foto 28.11.2026"
+
+# Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
+# z. B. - { titel: Datenblatt, datei: datenblatt.pdf }
+dokumente: []
+links: []          # z. B. Herstellerseite
+einstellungen: {}  # Standard-Einstellungen, falls relevant

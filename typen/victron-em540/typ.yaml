@@ -3,7 +3,7 @@ hersteller: Victron
 modell: "EM540"
 art: energiezaehler
 status: ungeprueft
-quelle: 'Plansymbol und Beschriftung "Victron EM540" (-1P2, -2P1, -3P1)'
+quelle: 'Plansymbol und Beschriftung "Victron EM540" (-3P1); -1P2 ist Carlo Gavazzi EM540, -2P1 ist ein Shelly'
 
 # Datenblätter und Anleitungen in diesen Ordner legen und hier eintragen,
 # z. B. - { titel: Datenblatt, datei: datenblatt.pdf }
