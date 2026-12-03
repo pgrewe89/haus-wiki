@@ -4,6 +4,16 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## WLAN „Haus-Doku“ (29.11.2026)
 
+- Streifen liegen auf dem Bogen ohne Abstand untereinander: ein Schnitt zwischen zwei Streifen reicht.
+- -3P1 PV-Smartmeter ist nur **vorgesehen**: im Plan gestrichelt und grau, in der Schrankansicht ohne Füllung; auf dem Streifen „Reserve Smartmeter“. Neues Feld `eingebaut: false` in der Element-YAML.
+- -2P1 (Shelly) sitzt **hinter dem FI -2F1**, nicht daneben: in der Schrankansicht ins -2F1-Feld verlegt, der Platz links davon bleibt frei; auf dem Streifen stehen beide Kennzeichen und Kurztexte.
+- Energiezähler-Symbole (Victron, Shelly): Adern reichen jetzt bis an den Kasten (vorher kleine Lücke).
+- Druckkorrektur `streifen.py --massstab=…` und 100-mm-Prüfmaß auf den Bögen.
+- Beschriftungsstreifen zum Aufkleben über die Geräte: `werkzeuge/streifen.py` liest alle Hutschienen (auch leere, für Nachrüstung) und Gerätebreiten (TE) aus der Schaltschrankansicht (Blatt 5); je Feld BMK + Kurztext aus dem neuen Feld `etikett`.
+- Kabel-Schildchen (38 × 14 mm) für alle Kabel, ebenfalls aus `streifen.py`.
+- 3D-Druck-Halter `werkzeuge/halter.py` (STL): Halter je Hutschiene über die volle Schienenbreite (12 TE, eine STL für alle Reihen) zum Aufkleben (Streifen von oben einschieben, stehend gedruckt), Kabelhalter mit Rillen für Kabelbinder.
+- Kleine QR-Codes je Gerät nicht mehr im Standard (nur noch mit `codes.py --geraete-codes`); das Schild verweist stattdessen auf die Kennzeichen.
+
 - Pi hängt jetzt per Netzwerkkabel unter 192.168.188.90; Wiki und Geräte-Codes geprüft.
 - `deploy/haus-doku-wlan.sh`: richtet am Pi das WLAN „Haus-Doku“ ein. Besucher erreichen das Wiki und das Internet, aber nichts im Heimnetz und keine anderen Dienste auf dem Pi.
 
@@ -15,7 +25,15 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 - `check.py` meldet, wenn ein Kurzlink über mehrere Anlagen nicht eindeutig ist.
 - Prüfliste: feste IP des Pi (erledigt) und WLAN „Haus-Doku“ (wartet auf Netzwerkkabel am Pi) ergänzt.
 
-## Prüfung vor Ort: Blatt 1 Einspeisung (in Arbeit)
+## Prüfung vor Ort: Blatt 2 Wärmepumpe (28.11.2026)
+
+- -2F1 FI Typ B: ABB F204 B, 40 A, 30 mA, **geprüft**.
+- -2F2: ABB S203 C16, **geprüft**; dort wird die Spannung für das Smartmeter abgegriffen.
+- -2F3: Widerspruch geklärt, es ist ein **C16** (ABB S201 C16). Beschreibung im Plan von "B16A" auf "C16A" korrigiert.
+- -2P1: kein Victron EM540, sondern ein **Shelly 3EM-63 Gen3** (in Home Assistant "WP Stromzähler"). Symbol im Plan ersetzt, Hinweis "Spannung von -2F2" ergänzt.
+- Neuer Gerätetyp `shelly-3em-63-gen3`; Fotos hinterlegt.
+
+## Prüfung vor Ort: Blatt 1 Einspeisung (28.11.2026)
 
 - Hausanschlusskasten bekommt das BMK -1F0: NH00-Sicherungen 50A (EFEN gL/gI), laut Foto vom 28.11.2026 **geprüft**; Foto hinterlegt.
 - -1W1: NYM-J 5x16 mm² vom HAK zum Schienensystem des Zählerschranks, **geprüft**.

@@ -1,8 +1,9 @@
 bmk: "-3P1"
-bezeichnung: "PV Smartmeter"
+bezeichnung: "PV Smartmeter (vorgesehen)"
 art: energiezaehler
 blatt: 3
 status: ungeprueft
+eingebaut: false          # nur vorgesehen, noch nicht im Schrank (Pascal, 03.12.2026)
 quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 3"
 
 werte: {}
@@ -15,3 +16,4 @@ links: []
 dokumente: []
 
 offene_punkte: []
+etikett: "Reserve Smartmeter"           # Kurztext auf dem Beschriftungsstreifen am Schrank

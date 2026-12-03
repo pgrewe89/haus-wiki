@@ -5,6 +5,7 @@
 {% set aid = anlage.id %}
 <p class="pfad"><a href="index.html">{{ anlage.cfg.name }}</a> › <a href="blatt-{{ e.blatt }}.html">Blatt {{ e.blatt }}</a></p>
 <h1><span class="bmk">{{ e.bmk }}</span> {{ e.bezeichnung or 'Bezeichnung fehlt' }}</h1>
+{% if e.eingebaut == false %}<p class="hinweis"><strong>Vorgesehen, noch nicht eingebaut.</strong> Im Plan gestrichelt dargestellt.</p>{% endif %}
 <p>{{ status(e.status) }} {{ ART_TEXT.get(e.art, e.art) }}{% if e.abgang %} · Abgang: {{ e.abgang }}{% endif %}</p>
 
 <div class="aktionen">

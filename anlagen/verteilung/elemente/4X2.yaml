@@ -17,3 +17,4 @@ dokumente: []
 
 offene_punkte:
   - "Unterschaltplan Wallbox fehlt noch (inkl. ESPHome-Konfiguration)."
+etikett: "Klemmen Wallbox"           # Kurztext auf dem Beschriftungsstreifen am Schrank
