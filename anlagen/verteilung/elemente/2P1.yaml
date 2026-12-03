@@ -8,7 +8,7 @@ quelle: "Foto vor Ort und Angabe Pascal 28.11.2026; Modell aus Home Assistant. I
 werte:
   messprinzip: { wert: "3 Durchsteckwandler (L1–L3), Spannungsabgriff an -2F2", status: geprueft, notiz: "Pascal, 28.11.2026" }
   home_assistant: { wert: "Gerät \"WP Stromzähler\" (shelly3em63g3-80b54e31bda8)", status: geprueft, notiz: "HA-Geräteliste, 28.11.2026" }
-  einbauort: { wert: "unter der Abdeckung bei -2P1, an der Hutschiene", status: geprueft }
+  einbauort: { wert: "hinter dem FI -2F1, kein eigener Platz auf der Hutschiene", status: geprueft, notiz: "Pascal, 03.12.2026" }
 
 typ: shelly-3em-63-gen3
 seriennummer: null
@@ -19,4 +19,4 @@ dokumente:
   - { titel: "Foto Shelly (28.11.2026)", datei: shelly-2026-11-28.jpg }
 
 offene_punkte: []
-etikett: "WP-Smartmeter"           # Kurztext auf dem Beschriftungsstreifen am Schrank
+etikett: "WP-Shelly"           # Kurztext auf dem Beschriftungsstreifen am Schrank

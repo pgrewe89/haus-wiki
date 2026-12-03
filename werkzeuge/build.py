@@ -51,7 +51,12 @@ def klickflaechen(blatt, ansicht):
         if not bmk:
             continue
         r = _enthaltend(blatt["rechtecke"], t["x"] + 8, t["y"] + 8)
-        if r and r[0] < 40:
+        if r and r[3] >= 40 and t["y"] > r[1] + 5 and r[0] >= 40:
+            # Beschriftung mitten in einem Gerät (z. B. "2P1 dahinter"): nur der Text ist klickbar,
+            # das Gerät selbst gehört zu seiner eigenen Beschriftung darüber.
+            tr = qet.text_rechteck(t)
+            r = (tr[0], tr[1], min(tr[2], r[0] + r[2] - tr[0]), min(tr[3], r[1] + r[3] - tr[1]))
+        elif r and r[0] < 40:
             # Legendenzeile: BMK-Zelle und Text-Zelle daneben zusammenfassen
             r = (r[0], r[1], 355 - r[0], r[3])
         elif not r:

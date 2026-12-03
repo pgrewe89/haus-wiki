@@ -4,6 +4,11 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## WLAN „Haus-Doku“ (29.11.2026)
 
+- Streifen liegen auf dem Bogen ohne Abstand untereinander: ein Schnitt zwischen zwei Streifen reicht.
+- -3P1 PV-Smartmeter ist nur **vorgesehen**: im Plan gestrichelt und grau, in der Schrankansicht ohne Füllung; auf dem Streifen „Reserve Smartmeter“. Neues Feld `eingebaut: false` in der Element-YAML.
+- -2P1 (Shelly) sitzt **hinter dem FI -2F1**, nicht daneben: in der Schrankansicht ins -2F1-Feld verlegt, der Platz links davon bleibt frei; auf dem Streifen stehen beide Kennzeichen und Kurztexte.
+- Energiezähler-Symbole (Victron, Shelly): Adern reichen jetzt bis an den Kasten (vorher kleine Lücke).
+- Druckkorrektur `streifen.py --massstab=…` und 100-mm-Prüfmaß auf den Bögen.
 - Beschriftungsstreifen zum Aufkleben über die Geräte: `werkzeuge/streifen.py` liest alle Hutschienen (auch leere, für Nachrüstung) und Gerätebreiten (TE) aus der Schaltschrankansicht (Blatt 5); je Feld BMK + Kurztext aus dem neuen Feld `etikett`.
 - Kabel-Schildchen (38 × 14 mm) für alle Kabel, ebenfalls aus `streifen.py`.
 - 3D-Druck-Halter `werkzeuge/halter.py` (STL): Halter je Hutschiene über die volle Schienenbreite (12 TE, eine STL für alle Reihen) zum Aufkleben (Streifen von oben einschieben, stehend gedruckt), Kabelhalter mit Rillen für Kabelbinder.
