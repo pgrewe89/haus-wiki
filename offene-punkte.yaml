@@ -28,3 +28,6 @@
 - text: "RfZ/APZ nach dem Einbau dokumentieren: 230-V-Versorgung (Abgriff im NAR vor dem SLS über -1F2, 6,3 A; 2-adrig L/N, die Klemmen am DEHN haben keinen PE; Leitungstyp und Querschnitt eintragen), Datenleitung RfZ ↔ APZ (mind. Cat 5, RJ45), Patchkabel APZ → Router/Switch. Foto und Kabelweg eintragen; BMK für RfZ, APZ und Steuerklemme vergeben."
   bezug: verteilung/1
   status: offen
+- text: "Smart-Meter-Gateway seit 03.12.2026 (laut Foto): PPC LTE Smart Meter Gateway, SMGW-K-2A-111-30, Nr. E PPC02 1548 1163, Eigentum des MSB (Westnetz). HAN-Buchse am Gateway. BMK vergeben und als Element eintragen (Foto in Projektdateien: zaehlerplatz-2026-12-03/smgw-2026-12-03.jpg). HAN-Zugangsdaten bei Westnetz anfordern. SIGNAL-LED leuchtete rot."
+  bezug: verteilung/1
+  status: offen
