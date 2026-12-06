@@ -16,9 +16,6 @@
 - text: "WLAN „Haus-Doku“: Skript deploy/haus-doku-wlan.sh mit sudo ausführen, dann am Schaltschrank mit Android und iPhone testen (Empfang, Meldung „kein Internet“ → verbunden bleiben, Codes öffnen). Danach WLAN-Code aufs Schild."
   bezug: codes
   status: offen
-- text: "Zählerplatz-Umbau vor dem 03.12.2026: nur durch einen im Installateurverzeichnis von Westnetz eingetragenen Elektrofachbetrieb (ungezählter Bereich, Zählerplatz, Überspannungsschutz, RfZ/APZ). Name des Betriebs und Datum hier eintragen."
-  bezug: verteilung/1
-  status: offen
 - text: "Wärmepumpe laut Home Assistant: Vaillant aroTHERM plus mit Hydraulikstation und Internetmodul VR 940 (myVAILLANT). Typenschilder fotografieren (genaue Typen, z. B. VWL …, VWZ MEH …), dann im Wiki als geprüft eintragen."
   bezug: verteilung/2
   status: offen

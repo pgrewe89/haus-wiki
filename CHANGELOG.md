@@ -4,7 +4,7 @@ Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen st
 
 ## Vorbereitung Zählerplatz-Umbau (29.11.2026)
 
-- Prüfliste: vier neue Punkte zum Umbau vor dem Westnetz-Termin am 03.12.2026 (eingetragener Fachbetrieb, Typen der Vaillant-Wärmepumpe, §14a-Anbindung per EEBus/Relais, Dokumentation von RfZ und APZ nach dem Einbau).
+- Prüfliste: drei neue Punkte zum Umbau vor dem Westnetz-Termin am 03.12.2026 (Typen der Vaillant-Wärmepumpe, §14a-Anbindung per EEBus/Relais, Dokumentation von RfZ und APZ nach dem Einbau).
 - Noch keine Änderung am Schaltplan: RfZ, APZ und die Steuerleitung werden eingezeichnet, sobald sie verbaut sind.
 - 230-V-Versorgung RfZ/APZ: Ölflex hinter der 6,3-A-Feinsicherung im DEHN -1F2 (Entscheidung Pascal, 29.11.2026).
 - -1P1 (Z1, links): EMH 1 EMH00 1666 1869; -1P3 (Z2, rechts): EMH 1 EMH00 1666 1863; beide eHZB Zweirichtungszähler, gesetzt 03.12.2026, Fotos hinterlegt, **geprüft**.
