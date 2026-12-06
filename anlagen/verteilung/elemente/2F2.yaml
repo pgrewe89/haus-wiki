@@ -2,17 +2,21 @@ bmk: "-2F2"
 bezeichnung: "Vorsicherung Wärmepumpe Hydraulikmodul"
 art: leitungsschutzschalter
 blatt: 2
-status: ungeprueft
-quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2"
+status: geprueft
+quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 2; Fotos vor Ort 28.11.2026"
 
 werte:
-  bemessung: { wert: "C16A", status: ungeprueft }
+  bemessung: { wert: "C16A", status: geprueft, notiz: "Aufdruck S203 C16, 3-polig" }
+  abgriff: { wert: "Versorgungs- und Messspannung für -2P1 (Shelly) hier abgegriffen", status: geprueft, notiz: "Pascal, 28.11.2026" }
 
-typ: null
+typ: abb-s203
 seriennummer: null
 einbaudatum: null
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Foto Reihe Wärmepumpe (28.11.2026)", datei: reihe-wp-2026-11-28.jpg }
+  - { titel: "Foto ohne Abdeckung (28.11.2026)", datei: offen-2026-11-28.jpg }
 
 offene_punkte: []
+etikett: "WP Hydraulik"           # Kurztext auf dem Beschriftungsstreifen am Schrank

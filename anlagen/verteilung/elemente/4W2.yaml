@@ -19,3 +19,4 @@ dokumente: []
 
 offene_punkte:
   - "Querschnitt 5x2,5 mm² gegen Vorsicherung -4F3 (B25A) und Verlegeart prüfen."
+etikett: "Kabel Wallbox"           # Kurztext auf dem Beschriftungsstreifen am Schrank

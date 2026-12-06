@@ -17,3 +17,4 @@ dokumente: []
 
 offene_punkte:
   - "Bemessung B25A gegen Zuleitung -4W2 (NYM-J 5x2,5 mm²) und Verlegeart prüfen."
+etikett: "Wallbox"           # Kurztext auf dem Beschriftungsstreifen am Schrank

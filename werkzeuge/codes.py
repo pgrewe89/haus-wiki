@@ -7,14 +7,16 @@ nicht für das Wiki selbst und nicht auf dem Pi.
 Erzeugt:
   schild.svg        Hinweisschild für die Schranktür: WLAN + Doku öffnen (A6)
   doku.svg/.png     QR-Code zur Startseite des Wikis
-  etiketten.svg     Bogen mit einem kleinen Code je BMK (A4), zum Ausschneiden/Abgleich
-  einzeln/<BMK>.svg/.png  je Element ein Code mit BMK darunter, z. B. für den Etikettendrucker
+  nur mit --geraete-codes (zurzeit nicht genutzt, Beschriftung macht werkzeuge/streifen.py):
+  etiketten.svg     Bogen mit einem kleinen Code je BMK (A4)
+  einzeln/<BMK>.svg/.png  je Element ein Code mit BMK darunter
 
 Die Codes enthalten die Adresse aus wiki.yaml ("adresse") und den Kurzlink /G/<BMK>/.
 Die Kurzlinks erzeugt build.py; sie bleiben stabil, auch wenn sich Seiten im Wiki ändern.
 """
 import html
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -28,8 +30,9 @@ WURZEL = Path(__file__).resolve().parent.parent
 # Geräte-Etikett: genau 1 TE breit (Teilungseinheit Reiheneinbaugerät, 17,5 mm), damit die
 # Codes im Raster der Hutschiene nebeneinander passen. QR 15 mm -> Modul ca. 0,5 mm.
 ETIKETT_B_MM = 17.5
-ETIKETT_H_MM = 21
+ETIKETT_H_MM = 27      # QR + BMK + zwei Zeilen Kurztext ("etikett" in der Element-YAML)
 ETIKETT_QR_MM = 15
+KURZ_SCHRIFT_MM = 2.3  # ca. 6,5 pt; wird bei Bedarf bis 1,8 mm verkleinert
 SCHRIFT = "DejaVu Sans, Arial, Helvetica, sans-serif"
 
 
@@ -86,7 +89,7 @@ def schild(adresse, wlan):
     teile.append(text(49, 48, "WLAN „Haus-Doku“", 3.6, "normal", "start"))
     teile.append(text(49, 54, "Code mit der Handy-", 3.2, "normal", "start"))
     teile.append(text(49, 58.5, "Kamera scannen.", 3.2, "normal", "start"))
-    teile.append(text(49, 64, "Im Hausnetz nicht nötig.", 3.2, "normal", "start"))
+    teile.append(text(49, 64, "Mit Internetzugang.", 3.2, "normal", "start"))
     # 2. Doku
     teile.append(text(10, 86, "2. Doku öffnen", 4.6, "bold", "start"))
     teile.append(qr_pfad(qr(adresse.upper() + "/"), 10, 89, 34))
@@ -94,21 +97,50 @@ def schild(adresse, wlan):
     teile.append(text(49, 103.5, "Schaltplan.", 3.2, "normal", "start"))
     teile.append(text(49, 110, adresse.replace("http://", ""), 3.2, "bold", "start"))
     # Hinweis Geräte-Codes
-    teile.append(text(b / 2, 133, "Tipp: Die kleinen Codes an den Geräten", 3.3))
-    teile.append(text(b / 2, 137.5, "führen direkt zur jeweiligen Geräteseite.", 3.3))
+    teile.append(text(b / 2, 133, "Die Kennzeichen über den Geräten (z. B. -4F3)", 3.3))
+    teile.append(text(b / 2, 137.5, "stehen genauso im Schaltplan.", 3.3))
     return svg(b, h, "\n".join(teile))
 
 
-def etikett_inhalt(code_text, bmk, x=0, y=0):
-    """Etikett 1 TE breit: Code oben mittig, BMK darunter."""
+def _breite(zeile, groesse):
+    """Grobe Textbreite in mm für eine serifenlose Schrift (Mittelwert je Zeichen)."""
+    return len(zeile) * 0.64 * groesse
+
+
+def umbrechen(kurz, max_breite=ETIKETT_B_MM - 1.0, max_zeilen=2):
+    """Kurztext auf max. 2 Zeilen umbrechen; Schrift wird verkleinert, bis es passt."""
+    groesse = KURZ_SCHRIFT_MM
+    while True:
+        zeilen, akt = [], ""
+        for wort in kurz.split():
+            probe = f"{akt} {wort}".strip()
+            if _breite(probe, groesse) <= max_breite or not akt:
+                akt = probe
+            else:
+                zeilen.append(akt)
+                akt = wort
+        zeilen.append(akt)
+        passt = len(zeilen) <= max_zeilen and all(_breite(z, groesse) <= max_breite for z in zeilen)
+        if passt or groesse <= 1.8:
+            return zeilen[:max_zeilen], groesse, passt
+        groesse = round(groesse - 0.1, 2)
+
+
+def etikett_inhalt(code_text, bmk, kurz=None, x=0, y=0):
+    """Etikett 1 TE breit: Code oben mittig, BMK darunter, darunter bis zu 2 Zeilen Kurztext."""
     rand = (ETIKETT_B_MM - ETIKETT_QR_MM) / 2
-    return (qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM)
-            + text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.2, bmk, 3.6, "bold"))
+    teile = [qr_pfad(qr(code_text), x + rand, y + 0.6, ETIKETT_QR_MM),
+             text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 4.0, bmk, 3.6, "bold")]
+    if kurz:
+        zeilen, groesse, _ = umbrechen(kurz)
+        for i, z in enumerate(zeilen):
+            teile.append(text(x + ETIKETT_B_MM / 2, y + ETIKETT_QR_MM + 7.0 + i * (groesse + 0.5), z, groesse))
+    return "".join(teile)
 
 
-def etikett(code_text, bmk):
+def etikett(code_text, bmk, kurz=None):
     """Einzelnes Etikett als eigene Datei, z. B. für den Etikettendrucker."""
-    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk))
+    return svg(ETIKETT_B_MM, ETIKETT_H_MM, etikett_inhalt(code_text, bmk, kurz))
 
 
 def bogen(eintraege):
@@ -118,12 +150,12 @@ def bogen(eintraege):
     spalten = int((b - 2 * rand) // ETIKETT_B_MM)
     teile = [text(rand, 12, "Geräte-Codes Haus-Wiki · je Etikett 1 TE (17,5 mm) · in 100 % drucken",
                   3.2, "bold", "start")]
-    for i, (code_text, bmk, bez) in enumerate(eintraege):
+    for i, (code_text, bmk, bez, kurz) in enumerate(eintraege):
         x = rand + (i % spalten) * ETIKETT_B_MM
         y = rand + (i // spalten) * ETIKETT_H_MM
         teile.append(f'<g><title>{html.escape(bmk + " " + (bez or ""))}</title>'
                      f'<rect x="{x}" y="{y}" width="{ETIKETT_B_MM}" height="{ETIKETT_H_MM}" fill="none" '
-                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, x, y)}</g>')
+                     f'stroke="#bbb" stroke-width="0.15"/>{etikett_inhalt(code_text, bmk, kurz, x, y)}</g>')
     return svg(b, h, "\n".join(teile))
 
 
@@ -134,31 +166,41 @@ def png(code_text, ziel):
 
 
 def main():
-    aus = Path(sys.argv[1]) if len(sys.argv) > 1 else WURZEL / "codes-ausgabe"
+    argumente = [a for a in sys.argv[1:] if not a.startswith("--")]
+    geraete_codes = "--geraete-codes" in sys.argv  # kleine QR-Etiketten je Gerät (zurzeit nicht genutzt)
+    aus = Path(argumente[0]) if argumente else WURZEL / "codes-ausgabe"
     d = daten.lade(WURZEL)
     adresse = (d["wiki"].get("adresse") or "").rstrip("/")
     if not adresse:
         sys.exit("wiki.yaml: 'adresse' fehlt")
     # Großgeschrieben passt die Adresse in den Alphanumerik-Modus: kleinerer Code, gleiche Wirkung.
     basis = adresse.upper()
-    wlan = d["wiki"].get("wlan_qr")  # wird gesetzt, sobald das WLAN eingerichtet ist (nicht im Repo)
+    # WLAN-Code: Passwort nie ins Repo. Aufruf z. B. HAUS_DOKU_WLAN='passwort' python3 werkzeuge/codes.py
+    pw = os.environ.get("HAUS_DOKU_WLAN")
+    wlan = f"WIFI:T:WPA;S:Haus-Doku;P:{pw};;" if pw else None
 
-    (aus / "einzeln").mkdir(parents=True, exist_ok=True)
+    aus.mkdir(parents=True, exist_ok=True)
     (aus / "schild.svg").write_text(schild(adresse, wlan), encoding="utf-8")
     (aus / "doku.svg").write_text(svg(40, 40, qr_pfad(qr(basis + "/"), 0, 0, 40)), encoding="utf-8")
     png(basis + "/", aus / "doku.png")
+    print(f"Schild + Doku-Code -> {aus}")
+    if not geraete_codes:
+        return
 
+    (aus / "einzeln").mkdir(parents=True, exist_ok=True)
     eintraege = []
     for a in d["anlagen"].values():
         for bmk, e in sorted(a["elemente"].items(), key=lambda kv: (kv[1].get("blatt") or 0, kv[0])):
             c = daten.code(bmk)
             inhalt = f"{basis}/G/{c}"
-            eintraege.append((inhalt, bmk, e.get("bezeichnung")))
-            (aus / "einzeln" / f"{c}.svg").write_text(etikett(inhalt, bmk), encoding="utf-8")
+            kurz = e.get("etikett")
+            if kurz and not umbrechen(kurz)[2]:
+                print(f"WARNUNG {bmk}: Kurztext „{kurz}“ passt nicht auf 2 Zeilen, bitte kürzen")
+            eintraege.append((inhalt, bmk, e.get("bezeichnung"), kurz))
+            (aus / "einzeln" / f"{c}.svg").write_text(etikett(inhalt, bmk, kurz), encoding="utf-8")
             png(inhalt, aus / "einzeln" / f"{c}.png")
     (aus / "etiketten.svg").write_text(bogen(eintraege), encoding="utf-8")
     print(f"{len(eintraege)} Geräte-Codes + Schild -> {aus}")
-    print(f"Beispiel: {eintraege[0][0]}  (QR Version {qr(eintraege[0][0]).version}, {qr(eintraege[0][0]).mode})")
 
 
 if __name__ == "__main__":

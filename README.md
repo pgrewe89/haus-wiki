@@ -45,6 +45,7 @@ typ: null                 # Verweis auf typen/<id>, z. B. abb-s201
 seriennummer: null
 einbaudatum: null
 links: []                 # - { titel: Weboberfläche, url: "http://..." }
+etikett: "Wallbox"        # Kurztext auf dem Beschriftungsstreifen am Schrank
 dokumente: []             # - { titel: Foto, datei: foto.jpg }  (liegt in dokumente/verteilung/4F3/)
 offene_punkte:
   - "Bemessung B25A gegen Zuleitung -4W2 prüfen."
@@ -69,19 +70,23 @@ Ablauf einer Planänderung:
 Die Doku ist rein digital; am Schrank hängen nur Codes, die hinführen:
 
 - **Hinweisschild** an der Tür: QR-Code fürs WLAN „Haus-Doku“ (für Fremdfirmen) und QR-Code zur Startseite.
-- **Geräte-Codes** auf den BMK-Schildern: führen über den Kurzlink `/G/<BMK>/` direkt zur Geräteseite.
+- **Beschriftungsstreifen** über den Geräten: BMK + Kurztext (`etikett` in der Element-YAML), je Feld so breit wie das
+  Gerät (TE aus der Schaltschrankansicht). Jede Hutschiene bekommt einen Streifen über die volle Breite, auch leere Schienen. Erzeugt mit `python3 werkzeuge/streifen.py`, dazu Kabel-Schildchen.
+- **3D-gedruckte Halter** zum Einschieben der Streifen: `python3 werkzeuge/halter.py` erzeugt STL-Dateien
+  (je Hutschiene ein gleich breiter Halter über die volle Schienenbreite zum Aufkleben, auch für spätere Nachrüstung; Streifen von oben einschieben, stehend drucken mit Brim; dazu ein Kabelhalter für Kabelbinder). Braucht zusätzlich `manifold3d` und `trimesh`.
+- Kurzlinks `/G/<BMK>/` gibt es weiterhin (z. B. für spätere Geräte-Codes, `codes.py --geraete-codes`).
 
 Die Codes enthalten `adresse` aus `wiki.yaml`. Kurzlinks erzeugt `build.py`; die Codes selbst
-`python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen). Ein neues Element bekommt
+`python3 werkzeuge/codes.py` (braucht zusätzlich `segno`, nur zum Erzeugen; WLAN-Code fürs Schild mit `HAUS_DOKU_WLAN='passwort'` davor). Ein neues Element bekommt
 automatisch einen Kurzlink; aufgeklebte Codes bleiben gültig, solange `adresse` gleich bleibt.
 
 **WLAN „Haus-Doku“:** Der Pi hängt per Kabel im Heimnetz und macht mit seinem WLAN-Chip ein eigenes
-kleines WLAN auf. Darüber erreicht man nur das Wiki (Port 8080), nicht das Heimnetz und nicht das Internet.
+kleines WLAN auf. Darüber erreicht man das Wiki und das Internet, aber nichts im Heimnetz.
 Einrichten bzw. entfernen (einmalig, braucht sudo):
 
 ```
-sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh 'WLAN-PASSWORT'
-sudo bash ~/haus-wiki/deploy/haus-doku-wlan.sh --entfernen
+sudo bash /home/claude/haus-wiki/deploy/haus-doku-wlan.sh 'WLAN-PASSWORT'
+sudo bash /home/claude/haus-wiki/deploy/haus-doku-wlan.sh --entfernen
 ```
 
 Das Passwort steht nicht im Repo; es steckt nur im WLAN-Code auf dem Schild.
