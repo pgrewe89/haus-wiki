@@ -4,9 +4,9 @@
 - text: "Elemente ohne BMK im Plan: Schiene, 2× PAS (HAK ist jetzt -1F0). BMK vergeben?"
   bezug: verteilung/1
   status: offen
-- text: "Bisheriger Zähler efr SGM-D4-A920N (Zweirichtungszähler, Nr. 1 EFR23 7510 0152, Bj. 2023) wird am 03.12.2026 von Westnetz durch Z1/Z2 ersetzt. Endstand beim Ausbau notieren oder fotografieren."
+- text: "Bisheriger Zähler efr SGM-D4-A920N (Zweirichtungszähler, Nr. 1 EFR23 7510 0152, Bj. 2023) wird am 03.12.2026 von Westnetz durch Z1/Z2 ersetzt. Endstand beim Ausbau notieren oder fotografieren. Erledigt: 1.8.0 = 2700 kWh, 2.8.0 = 5271 kWh (Fotos bei -1P1)."
   bezug: verteilung/1
-  status: offen
+  status: erledigt
 - text: "Potentialausgleichsschiene (PAS) im Heizungsraum links neben dem Kellerfenster, geerdet über Kreuzerder außen (Pascal, 28.11.2026). Im Plan 2× PAS gezeichnet: ist das dieselbe Schiene? Kreuzerder-Anschluss dokumentieren."
   bezug: verteilung/1
   status: offen
@@ -15,4 +15,16 @@
   status: erledigt
 - text: "WLAN „Haus-Doku“: Skript deploy/haus-doku-wlan.sh mit sudo ausführen, dann am Schaltschrank mit Android und iPhone testen (Empfang, Meldung „kein Internet“ → verbunden bleiben, Codes öffnen). Danach WLAN-Code aufs Schild."
   bezug: codes
+  status: offen
+- text: "Wärmepumpe laut Home Assistant: Vaillant aroTHERM plus mit Hydraulikstation und Internetmodul VR 940 (myVAILLANT). Typenschilder fotografieren (genaue Typen, z. B. VWL …, VWZ MEH …), dann im Wiki als geprüft eintragen."
+  bezug: verteilung/2
+  status: offen
+- text: "§14a-Anbindung der Wärmepumpe: EEBus läuft über das Heimnetz (Internetmodul VR 940, laut Vaillant-Anleitung nur WLAN), nicht über eine Klemme am Hydraulikmodul. Westnetz empfiehlt eine Datenleitung (mind. Cat 5) ins RfZ-Feld, sonst in den AAR, plus Leerrohr. Klären: Steuerung per EEBus oder Relais, und ob eine Reserve-Steuerleitung zur Hydraulikstation gelegt wird (Klemme laut Vaillant-Installationsanleitung, noch nicht belegt). Ausführung danach dokumentieren."
+  bezug: verteilung/2
+  status: offen
+- text: "RfZ/APZ nach dem Einbau dokumentieren: 230-V-Versorgung (Abgriff im NAR vor dem SLS über -1F2, 6,3 A; 2-adrig L/N, die Klemmen am DEHN haben keinen PE; Leitungstyp und Querschnitt eintragen), Datenleitung RfZ ↔ APZ (mind. Cat 5, RJ45), Patchkabel APZ → Router/Switch. Foto und Kabelweg eintragen; BMK für RfZ, APZ und Steuerklemme vergeben."
+  bezug: verteilung/1
+  status: offen
+- text: "Smart-Meter-Gateway seit 03.12.2026 (laut Foto): PPC LTE Smart Meter Gateway, SMGW-K-2A-111-30, Nr. E PPC02 1548 1163, Eigentum des MSB (Westnetz). HAN-Buchse am Gateway. BMK vergeben und als Element eintragen (Foto in Projektdateien: zaehlerplatz-2026-12-03/smgw-2026-12-03.jpg). HAN-Zugangsdaten bei Westnetz anfordern. SIGNAL-LED leuchtete rot."
+  bezug: verteilung/1
   status: offen

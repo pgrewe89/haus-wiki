@@ -2,7 +2,7 @@ bmk: "-1F2"
 bezeichnung: "Überspannungsschutz inkl. Vorsicherung APZ/RFZ"
 art: ueberspannungsschutz
 blatt: 1
-status: ungeprueft
+status: geprueft
 quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1; Fotos vom Gerät (noch nicht eingebaut) 28.11.2026"
 
 werte:
@@ -14,7 +14,8 @@ werte:
   up: { wert: "≤ 1,5 kV", status: geprueft }
   max_vorsicherung: { wert: "160 A", status: geprueft, notiz: "Aufdruck Sicherungssymbol 160 A" }
   sicherung_apz_rfz: { wert: "6,3 A, Betriebsklasse F, ISCCR 25 kA, Un 230 V", status: geprueft, notiz: "integriert, Ersatzsicherung unter der Abdeckung" }
-  einbau: { wert: "noch nicht eingebaut; Einbau kurz vor dem Termin mit Westnetz", status: geprueft, notiz: "Pascal, 28.11.2026" }
+  abgaenge_apz_rfz: { wert: "2 Steckklemmen, je N – (frei) – L, Un 230 V, beide hinter der 6,3-A-Sicherung; kein PE", status: geprueft, notiz: "Aufdruck und Schaltbild auf dem Gerät (Fotos 28.11.2026), Hinweis Pascal 01.12.2026" }
+  einbau: { wert: "eingebaut vor dem Westnetz-Termin am 03.12.2026, Statusanzeige grün", status: geprueft, notiz: "Foto 06.12.2026; genaues Einbaudatum nicht notiert" }
 
 typ: dehn-909396
 seriennummer: null
@@ -22,10 +23,10 @@ einbaudatum: null
 
 links: []
 dokumente:
+  - { titel: "Foto eingebaut, neben -1F1 (06.12.2026)", datei: eingebaut-2026-12-06.jpg }
   - { titel: "Foto Vorderseite mit Aufdruck (28.11.2026)", datei: front-2026-11-28.jpg }
   - { titel: "Foto Schaltbild auf dem Gerät (28.11.2026)", datei: schaltbild-2026-11-28.jpg }
   - { titel: "Foto Vorsicherung APZ/RFZ (28.11.2026)", datei: vorsicherung-2026-11-28.jpg }
 
-offene_punkte:
-  - "Nach dem Einbau: Foto im eingebauten Zustand, Einbaudatum eintragen, dann Status geprüft."
+offene_punkte: []
 etikett: "Überspannung"           # Kurztext auf dem Beschriftungsstreifen am Schrank

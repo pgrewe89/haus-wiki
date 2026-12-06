@@ -7,16 +7,18 @@ quelle: "Schaltplan Elektroverteilung 2026 (.qet/PDF), Blatt 1"
 
 werte:
   zaehler_im_plan: { wert: "\"Z2\" Haus", status: ungeprueft }
-  zaehlernummer: { status: fehlt }
+  zaehlernummer: { wert: "1 EMH00 1666 1863", status: geprueft, notiz: "Typenschild, Foto 06.12.2026; im Schrank rechts (Pascal)" }
+  geraet: { wert: "EMH eHZB-W22E8-0LHPG-D6-A5Q1, Zweirichtungszähler, Bj. 2026", status: geprueft, notiz: "Aufdruck" }
+  messstellenbetreiber: { wert: "Westnetz, über Smart-Meter-Gateway PPC E PPC02 1548 1163", status: geprueft }
 
 typ: null
 seriennummer: null
-einbaudatum: null
+einbaudatum: "2026-12-03"
 
 links: []
-dokumente: []
+dokumente:
+  - { titel: "Typenschild (06.12.2026)", datei: typenschild-2026-12-06.jpg }
 
 offene_punkte:
   - 'BMK steht im Plan ohne führendes Minus ("1P3"). In QElectroTech korrigieren.'
-  - "Zähler wird am 03.12.2026 von Westnetz gesetzt; danach Foto vom Typenschild und Zählernummer ablesen."
 etikett: "Zähler Z2 Haus"           # Kurztext auf dem Beschriftungsstreifen am Schrank

@@ -2,6 +2,16 @@
 
 Jede Ausbaustufe bekommt hier einen kurzen Eintrag. Die einzelnen Änderungen stehen zusätzlich in der Git-Historie.
 
+## Vorbereitung Zählerplatz-Umbau (29.11.2026)
+
+- Prüfliste: drei neue Punkte zum Umbau vor dem Westnetz-Termin am 03.12.2026 (Typen der Vaillant-Wärmepumpe, §14a-Anbindung per EEBus/Relais, Dokumentation von RfZ und APZ nach dem Einbau).
+- Noch keine Änderung am Schaltplan: RfZ, APZ und die Steuerleitung werden eingezeichnet, sobald sie verbaut sind.
+- 230-V-Versorgung RfZ/APZ: Ölflex hinter der 6,3-A-Feinsicherung im DEHN -1F2 (Entscheidung Pascal, 29.11.2026).
+- -1P1 (Z1, links): EMH 1 EMH00 1666 1869; -1P3 (Z2, rechts): EMH 1 EMH00 1666 1863; beide eHZB Zweirichtungszähler, gesetzt 03.12.2026, Fotos hinterlegt, **geprüft**.
+- -1F2: eingebaut (Statusanzeige grün), Foto hinterlegt, **geprüft**.
+- Alter efr-Zähler: Endstände 1.8.0 = 2700 kWh, 2.8.0 = 5271 kWh, Fotos bei -1P1.
+- -1F2: Abgänge für RfZ/APZ eingetragen (2 Steckklemmen N/L, kein PE, laut Aufdruck), **geprüft**.
+
 ## WLAN „Haus-Doku“ (29.11.2026)
 
 - Streifen liegen auf dem Bogen ohne Abstand untereinander: ein Schnitt zwischen zwei Streifen reicht.
